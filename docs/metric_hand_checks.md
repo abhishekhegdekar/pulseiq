@@ -10,6 +10,3 @@ I redid each calculation on a calculator.
 | 3 | M10 Cost per head | Legal & Compliance, Sep 2026 | 1,563,384.45 ÷ 11 = **142,125.86** | 142,125.86 | ✅ |
 | 4 | M13 Attendance rate | Human Resources, Sep 2026 | (400 + 0.5 × 1) ÷ 418 = **0.9581** | 0.9581 | ✅ |
 | 5 | M22 Task completion rate | Team T01, sprint SP-01 | 50 ÷ 55 × 100 = **90.91%** | 90.91% | ✅ |
-
-Extra proof: company payroll (gross, net, employer cost, employees paid) from `metrics.m09_payroll_cost_company`
-matches the official reconciliation key for all 18 months to the paisa (checked when the vault file is opened at PQ-09).
