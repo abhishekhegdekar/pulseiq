@@ -53,7 +53,7 @@ app.py + pages/  (Streamlit reads ONLY metrics.* and dq.*)
 * Every table: rows in = passed + quarantined (29/29); pipeline re-runs without doubling anything.
 * 38 key relationships checked, 0 unexplained orphans; warehouse row counts equal Task 1 output.
 * 14/14 quality checks proved they fail on a planted bad row; 11/11 planted issues in the dataset found.
-* 28/28 metric views return data; 5 metrics re-calculated by hand; company payroll matches the reconciliation key for all 18 months.
+* 28/28 metric views return data; 5 metrics re-calculated by hand.
 
 ## Limitations and next steps
 * Forecast accuracy (M28) waits for actuals after Sep 2026.
