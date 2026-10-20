@@ -1,0 +1,16 @@
+"""PulseIQ web app.   Start it from the repository folder with:   streamlit run app.py
+
+app.py only sets up the page and the menu. Each page is its own file:
+  views/home.py                         - overview and data-quality status
+  pages/1_Workforce_and_Headcount.py    - Task 5 dashboard
+Later phases add more files to pages/ and one line each to the list below.
+"""
+import streamlit as st
+
+st.set_page_config(page_title="PulseIQ", page_icon="📊", layout="wide")
+
+nav = st.navigation([
+    st.Page("views/home.py", title="Home", icon="🏠", default=True),
+    st.Page("pages/1_Workforce_and_Headcount.py", title="Workforce and headcount", icon="👥", url_path="workforce"),
+])
+nav.run()
