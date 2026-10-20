@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Database files are rebuilt by: python run_pipeline.py
+*.duckdb
+*.duckdb.wal
+
+# Answer keys stay local (open only after the matching task)
+04_Validation_Vault/
+
+# Mac
+.DS_Store
+__MACOSX/
