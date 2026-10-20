@@ -1,0 +1,50 @@
+# "Think for yourself" answers (Phase 1)
+
+> These are my decisions. Rewrite them in your own words before the report: you must be able to defend each one in the demo.
+
+## Task 1 - A feed arrives with a new, unexpected column. Stop, warn or ignore?
+**Warn and continue, but do not load the new column.** The rows are still good for the columns we
+promised, so stopping would block every dashboard for a column nobody uses yet. Ignoring it silently
+is also wrong: the source changed and someone must decide what the column means. So the pipeline
+keeps it in `raw` (nothing is lost), writes a warning to `audit.etl_warnings`, and passes only the
+contracted columns to `staging`. The opposite case is different: if a **promised column is missing**,
+the pipeline **stops**, because every metric built on it would be wrong. Both behaviours are proven
+in `tests/test_etl.py`.
+
+## Task 2 - A person moved from Sales to Support in July. Whose cost is their June pay?
+**Sales.** Cost belongs to the department the person was in **during the month the pay was earned**.
+June's payslip carries the `employee_key` of the June version of the person (Sales), so joining through
+`employee_key` puts it in Sales; July onwards uses the new version (Support). Joining on `employee_id`
+with the *current* row would wrongly move all past cost to Support.
+Rule: *a fact is assigned to the dimension version valid at the fact's date (month end for monthly facts;
+for a leaver, the last version, which ends on the exit date).*
+
+## Task 3 - Which checks stop the load, which only warn?
+| Action | Checks | Why |
+|---|---|---|
+| **BLOCK** (stop, no dashboard refresh) | C02 Ledger balanced, C13 Pipeline freshness, C14 Minimum group size | An unbalanced ledger makes *all* finance numbers wrong; stale data is invisible to readers; a privacy leak cannot be undone once seen. None of these can be fixed by removing a few rows. |
+| **EXCLUDE_ROWS** (critical but isolated) | C03 Duplicate payroll, C04 Orphan employees, C05 Attendance after exit, C07 Invoice arithmetic, C09 Task dates, C11 Stale AI scores | The bad rows are known by id. Removing them gives correct totals, so stopping everything would punish good data. |
+| **ALERT** (critical, report to owner, keep loading) | C01 Payroll = ledger, C12 Overlapping history | A month-level gap or a 10-day overlap in 2012 cannot be removed row by row; the owner must fix the source. C12 touches no fact (payroll starts 2025). |
+| **WARN** | C06 Unpaid leave, C08 Expense arithmetic, C10 Leave dates | Small, visible, low impact on Phase 1 metrics. |
+
+## Task 4 - Attrition %: divide by start, end or average headcount?
+Engineering, Sep 2026: 2 exits, 160 at start, 167 at end.
+* start: 2 / 160 = **1.25%** · end: 2 / 167 = **1.20%** · average: 2 / 163.5 = **1.22%**
+
+Company, Sep 2026: 3 exits, 427 at start, 441 at end -> 0.70% / 0.68% / 0.69%.
+
+**Monthly (M04): start headcount** - it is the official definition, and the people who *could* leave this
+month are the ones who were here at the start (new joiners mostly cannot). Dividing by the end inflates
+the denominator in growing months and makes attrition look better.
+**12-month headline (M05): average headcount** - over a year the team changes a lot, so the average is the
+fair base. The gap between the three grows when a department is growing fast or is small.
+
+## Task 5 - Colours: what does each one mean?
+| Colour | Meaning |
+|---|---|
+| Blue `#2a78d6` | the main measure: people we have / people joining, and the highlighted (largest) group |
+| Orange `#eb6834` | people leaving (exits) |
+| Grey `#a3a29c` | context: every bar that is not the point of the chart |
+
+Three colours, each with one meaning. Department bars are not rainbow-coloured, because a different colour per
+department would mean nothing.
