@@ -69,3 +69,13 @@ So: exits by department-month need 10 people at the start of the month (M04), te
 5 leavers in the window, and risk groups need 10 people (M27). The 4 people still count in every company total,
 and the page says how many people are in hidden groups. If HR needs the detail, it is a conversation with the
 manager, not a dashboard tile. (Executive Office, 1 person, is handled exactly this way.)
+
+## Task 8 - Team A has the best velocity but the most reopened tasks. Which team is healthier?
+**Usually the team with slightly lower velocity and less rework.** Velocity counts a task as Done the first time;
+a reopened task comes back and is paid for twice, often by someone else (QA, support, the customer). So high
+velocity plus many reopens means part of that speed is borrowed. I would not decide on two numbers, though: check
+(1) whether the reopens are a few big bugs or many small ones, (2) whether the team's work type is riskier
+(a payments team reopens more than a design-system team), and (3) whether on-time and blocked work are also fine.
+In our data Product Squad has the most points per person (6.29 a sprint) but reopens 4.1% of tasks against 3.9%
+for the median team, while QA Automation completes 96.5% with 0.7% blocked and 3.2% reopened: QA Automation is the
+healthier team, even with fewer points per person.
