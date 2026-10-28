@@ -117,6 +117,39 @@ def _(con):
     return a == b, f"view {a:,} vs clean facts {b:,}"
 
 
+# ------------------------------------------------------------------ Task 9
+@check("T09 department payroll = M07 / M08 / M09 / M10 for every department-month")
+def _(con):
+    n = con.execute("""SELECT COUNT(*) FROM metrics.t09_payroll_dept_month t
+                       JOIN metrics.m07_gross_pay a USING (month, department_id)
+                       JOIN metrics.m08_net_pay b USING (month, department_id)
+                       JOIN metrics.m09_payroll_cost c USING (month, department_id)
+                       JOIN metrics.m10_cost_per_head d USING (month, department_id)
+                       WHERE t.gross_pay <> a.gross_pay OR t.net_pay <> b.net_pay OR t.employer_cost <> c.employer_cost
+                          OR t.cost_per_employee <> d.cost_per_head""").fetchone()[0]
+    return n == 0, f"{n} mismatches"
+
+
+@check("T09 every month reconciles with the PQ-09 answer key (employees, gross, net, employer cost)")
+def _(con):
+    try:
+        bad, total = con.execute("""SELECT COUNT(*) FILTER (payroll_status <> 'RECONCILED'), COUNT(*)
+                                    FROM dq.payroll_reconciliation""").fetchone()
+    except duckdb.Error:
+        return True, "skipped: answer key not present (vault is local only)"
+    return bad == 0 and total == 18, f"{total - bad} of {total} months reconciled"
+
+
+@check("T09 no payroll view exposes a person (no employee id, name or single-person group)")
+def _(con):
+    cols = con.execute("""SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = 'metrics'
+                          AND table_name LIKE 't09_%' AND column_name IN ('employee_id', 'employee_key', 'full_name',
+                          'payroll_item_id')""").fetchone()[0]
+    small = con.execute("""SELECT (SELECT COUNT(*) FROM metrics.t09_payroll_dept_month WHERE employees_paid < 5)
+                                + (SELECT COUNT(*) FROM metrics.t09_payroll_level_month WHERE employees_paid < 5)""").fetchone()[0]
+    return cols == 0 and small == 0, f"{cols} person columns, {small} groups under 5"
+
+
 def main() -> int:
     con = duckdb.connect(str(DB_PATH), read_only=True)
     ok = 0

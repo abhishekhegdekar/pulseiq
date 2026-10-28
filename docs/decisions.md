@@ -79,3 +79,12 @@ velocity plus many reopens means part of that speed is borrowed. I would not dec
 In our data Product Squad has the most points per person (6.29 a sprint) but reopens 4.1% of tasks against 3.9%
 for the median team, while QA Automation completes 96.5% with 0.7% blocked and 3.2% reopened: QA Automation is the
 healthier team, even with fewer points per person.
+
+## Task 9 - How would you tell a finance head that 4 rows in the data were wrong? (3 calm sentences)
+"Payroll for all 18 months now matches the reference totals exactly. To get there we set aside four payroll lines:
+two were duplicate copies of a payslip and two belonged to employee ids that are not in the HR master. I have listed
+them with their payroll runs so your team can confirm with HR and fix the source, and separately June's ledger has
+a ₹18,450 posting that should be reviewed."
+
+Why this wording: lead with the result (it reconciles), say exactly what was removed and why in plain words,
+no blame, and hand over a concrete next step with the evidence attached.
