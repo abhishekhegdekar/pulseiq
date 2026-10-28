@@ -13,3 +13,8 @@ __pycache__/
 # Mac
 .DS_Store
 __MACOSX/
+
+# Secrets: passwords, keys and tokens live in a local .env file that is never committed
+.env
+.env.*
+!.env.example
