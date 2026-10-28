@@ -14,6 +14,7 @@ st.markdown(
 
 st.page_link("pages/1_Workforce_and_Headcount.py", label="Open: Workforce and headcount", icon="👥")
 st.page_link("pages/2_Attendance_and_Leave.py", label="Open: Attendance and leave", icon="🗓️")
+st.page_link("pages/3_Attrition.py", label="Open: Attrition", icon="🚪")
 
 st.subheader("Data quality of the latest load")
 dq = query("SELECT check_id, check_name, severity, action, bad_rows, status FROM dq.v_dq_latest")

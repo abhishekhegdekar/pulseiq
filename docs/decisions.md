@@ -61,3 +61,11 @@ But size can hide a local problem: Legal & Compliance fell 11.4 pts (only 2% of 
 So the page ranks departments by contribution (what moved the company number) and also shows each one's own
 change (what may need a manager's attention). Before either, check the calendar and the leave chart: most dips
 here are leave around holidays, not absence.
+
+## Task 7 - A department has only 4 people. What do you show, and why?
+**Not its own row - only its contribution to bigger totals.** With 4 people, "1 exit" or "1 High-risk person"
+points at someone everyone in the team can name, and a 25% swing from one person is noise, not a trend.
+So: exits by department-month need 10 people at the start of the month (M04), tenure at exit by department needs
+5 leavers in the window, and risk groups need 10 people (M27). The 4 people still count in every company total,
+and the page says how many people are in hidden groups. If HR needs the detail, it is a conversation with the
+manager, not a dashboard tile. (Executive Office, 1 person, is handled exactly this way.)

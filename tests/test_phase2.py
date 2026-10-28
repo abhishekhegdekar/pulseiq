@@ -60,6 +60,42 @@ def _(con):
     return n == 0, f"{n} small groups"
 
 
+# ------------------------------------------------------------------ Task 7
+@check("T07 exits and attrition % per department-month = M03 / M04")
+def _(con):
+    n = con.execute("""SELECT COUNT(*) FROM metrics.t07_exits_dept_month t
+                       JOIN metrics.m04_attrition_rate_monthly m USING (month, department_id)
+                       JOIN metrics.m03_exits x USING (month, department_id)
+                       WHERE t.exits <> x.exits OR t.attrition_rate_pct <> m.attrition_rate_pct""").fetchone()[0]
+    rows = con.execute("SELECT COUNT(*) FROM metrics.t07_exits_dept_month").fetchone()[0]
+    return n == 0, f"{rows} rows compared, {n} mismatches"
+
+
+@check("T07 leavers in dim_employee = exits in fact_headcount_monthly (every month)")
+def _(con):
+    n = con.execute("""SELECT COUNT(*) FROM metrics.t07_exits_company_month c
+                       LEFT JOIN (SELECT month, SUM(exits) AS e FROM metrics.t07_exits_by_tenure_company GROUP BY 1) l
+                       USING (month) WHERE c.exits <> COALESCE(l.e, 0)""").fetchone()[0]
+    return n == 0, f"{n} months differ"
+
+
+@check("T07 department High-risk share = M27")
+def _(con):
+    n = con.execute("""SELECT COUNT(*) FROM metrics.t07_risk_by_group g
+                       JOIN metrics.m27_high_risk_share m ON m.department_name = g.group_value
+                       WHERE g.group_type = 'Department' AND g.high_risk_share_pct <> m.high_risk_share_pct""").fetchone()[0]
+    return n == 0, f"{n} mismatches"
+
+
+@check("T07 no risk group under 10 people and no person-level column in any risk view")
+def _(con):
+    small = con.execute("SELECT COUNT(*) FROM metrics.t07_risk_by_group WHERE employees_scored < 10").fetchone()[0]
+    cols = con.execute("""SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = 'metrics'
+                          AND table_name LIKE 't07_%' AND column_name IN ('employee_id', 'employee_key', 'full_name',
+                          'prediction_id')""").fetchone()[0]
+    return small == 0 and cols == 0, f"{small} small groups, {cols} person-level columns"
+
+
 def main() -> int:
     con = duckdb.connect(str(DB_PATH), read_only=True)
     ok = 0
