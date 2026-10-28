@@ -88,3 +88,17 @@ a ₹18,450 posting that should be reviewed."
 
 Why this wording: lead with the result (it reconciles), say exactly what was removed and why in plain words,
 no blame, and hand over a concrete next step with the evidence attached.
+
+## Task 10 - Sign rule, traffic lights, and a budget never updated after a hiring freeze
+**Sign rule:** variance = actual − budget, so **positive = overspend**. I chose it because the dashboard's question
+is "where are we spending more than planned?", and a positive number for "more" is what a non-finance reader
+expects. It is printed at the top of the page and in the column title ("+ = over").
+
+**Traffic lights:** targets come from `kpi_targets`; it has no bands, so I wrote one tolerance per KPI
+(e.g. attendance amber = up to 2 pts below target, payroll amber = up to 2% over budget) and show the rule table
+on the page. Missing target = "No target", suppressed small group = "Hidden", never a guessed colour.
+
+**Hiring freeze:** a budget built for people who were never hired makes every department look under budget and
+can hide a rising cost per person. I would (1) label it "original plan (pre-freeze)", (2) add a re-forecast
+(current headcount × current cost per person) and show variance against both, (3) split variance into a
+headcount effect and a rate effect, so "cheaper because we could not hire" is not reported as a saving.

@@ -150,6 +150,33 @@ def _(con):
     return cols == 0 and small == 0, f"{cols} person columns, {small} groups under 5"
 
 
+# ------------------------------------------------------------------ Task 10
+@check("T10 actual = M09 employer cost, variance = actual - budget, status follows the rule")
+def _(con):
+    n = con.execute("""SELECT COUNT(*) FROM metrics.t10_budget_vs_actual t
+                       JOIN metrics.m09_payroll_cost m USING (month, department_id)
+                       WHERE ABS(t.actual - m.employer_cost) > 0.01 OR ABS(t.variance - (t.actual - t.budget)) > 0.01
+                          OR t.status <> CASE WHEN t.actual <= t.budget THEN 'Green'
+                                              WHEN t.actual <= t.budget * 1.02 THEN 'Amber' ELSE 'Red' END""").fetchone()[0]
+    return n == 0, f"{n} mismatches"
+
+
+@check("T10 company budget = sum of all budget rows (incl. hidden departments)")
+def _(con):
+    a = con.execute("SELECT SUM(budget) FROM metrics.t10_budget_vs_actual_company").fetchone()[0]
+    b = con.execute("SELECT SUM(budget_payroll_cost) FROM wh.budget_payroll_dept_month").fetchone()[0]
+    return abs(a - b) < 0.01, f"{a:,.0f} vs {b:,.0f}"
+
+
+@check("T10 every kpi_targets row gets a status for each of the 4 KPIs")
+def _(con):
+    a = con.execute("SELECT COUNT(*) FROM metrics.t10_kpi_status").fetchone()[0]
+    b = con.execute("SELECT 4 * COUNT(*) FROM wh.kpi_targets").fetchone()[0]
+    bad = con.execute("""SELECT COUNT(*) FROM metrics.t10_kpi_status
+                         WHERE status NOT IN ('Green', 'Amber', 'Red', 'No target', 'Hidden')""").fetchone()[0]
+    return a == b and bad == 0, f"{a} statuses for {b} target cells"
+
+
 def main() -> int:
     con = duckdb.connect(str(DB_PATH), read_only=True)
     ok = 0
