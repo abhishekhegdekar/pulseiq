@@ -96,6 +96,27 @@ def _(con):
     return small == 0 and cols == 0, f"{small} small groups, {cols} person-level columns"
 
 
+# ------------------------------------------------------------------ Task 8
+@check("T08 completion / on-time / velocity / cycle time = M22 / M23 / M24 / M25 for every team-sprint")
+def _(con):
+    n = con.execute("""SELECT COUNT(*) FROM metrics.t08_team_sprint t
+                       JOIN metrics.m22_task_completion_rate a USING (team_id, sprint_id)
+                       JOIN metrics.m23_on_time_delivery_rate b USING (team_id, sprint_id)
+                       JOIN metrics.m24_velocity c USING (team_id, sprint_id)
+                       JOIN metrics.m25_avg_cycle_time d USING (team_id, sprint_id)
+                       WHERE t.completion_rate_pct <> a.task_completion_rate_pct OR t.on_time_rate_pct <> b.on_time_rate_pct
+                          OR t.velocity_points <> c.velocity_points OR t.avg_cycle_time_days <> d.avg_cycle_time_days""").fetchone()[0]
+    rows = con.execute("SELECT COUNT(*) FROM metrics.t08_team_sprint").fetchone()[0]
+    return n == 0 and rows == 16 * 38, f"{rows} team-sprints, {n} mismatches"
+
+
+@check("T08 every non-quarantined task is counted exactly once")
+def _(con):
+    a = con.execute("SELECT SUM(all_tasks) FROM metrics.t08_team_sprint").fetchone()[0]
+    b = con.execute("SELECT COUNT(*) FROM clean.fact_task").fetchone()[0]
+    return a == b, f"view {a:,} vs clean facts {b:,}"
+
+
 def main() -> int:
     con = duckdb.connect(str(DB_PATH), read_only=True)
     ok = 0
