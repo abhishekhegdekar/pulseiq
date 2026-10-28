@@ -70,8 +70,7 @@ tt = cur.assign(**{"Team": cur.team_name, "People": cur.active_members}).set_ind
         "avg_cycle_time_days": "Cycle (days)", "blocked_tasks": "Blocked", "reopened_tasks": "Reopened",
         "cancelled_tasks": "Cancelled"}).sort_values("Completion %")
 st.dataframe(tt.style.format({"Velocity (pts)": "{:,.0f}", "Completion %": "{:.1f}", "On-time %": "{:.1f}", "Pts per person": "{:.2f}",
-                              "Cycle (days)": "{:.2f}"})
-             .background_gradient(subset=["Blocked"], cmap="Oranges"),
+                              "Cycle (days)": "{:.2f}"}),
              use_container_width=True, height=36 * (len(tt) + 1) + 3)
 st.caption("Sorted by completion, lowest first. *Pts per person* is context for team size, not a ranking: "
            "a point is not the same size in every team.")
