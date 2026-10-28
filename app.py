@@ -16,5 +16,6 @@ nav = st.navigation([
     st.Page("pages/3_Attrition.py", title="Attrition", icon="🚪", url_path="attrition"),
     st.Page("pages/4_Team_Productivity.py", title="Team productivity", icon="🧩", url_path="teams"),
     st.Page("pages/5_Payroll_Cost.py", title="Payroll cost", icon="💰", url_path="payroll"),
+    st.Page("pages/6_Budget_and_KPIs.py", title="Budget and KPI targets", icon="🎯", url_path="budget"),
 ])
 nav.run()
