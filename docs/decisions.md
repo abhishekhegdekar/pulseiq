@@ -48,3 +48,16 @@ fair base. The gap between the three grows when a department is growing fast or 
 
 Three colours, each with one meaning. Department bars are not rainbow-coloured, because a different colour per
 department would mean nothing.
+
+---
+
+# "Think for yourself" answers (Phase 2)
+
+## Task 6 - After a dip, check the biggest department or the one that changed most?
+**Both, in that order, using one number: contribution = share of working days × change in rate.**
+The company rate is a weighted average, so a big department moves it most: in May 2026 Engineering (38% of
+working days) fell only 1.5 pts but explained -0.56 of the company's dip, more than any other department.
+But size can hide a local problem: Legal & Compliance fell 11.4 pts (only 2% of days, -0.25 pts contribution).
+So the page ranks departments by contribution (what moved the company number) and also shows each one's own
+change (what may need a manager's attention). Before either, check the calendar and the leave chart: most dips
+here are leave around holidays, not absence.
