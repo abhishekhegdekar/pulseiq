@@ -17,5 +17,10 @@ nav = st.navigation([
     st.Page("pages/4_Team_Productivity.py", title="Team productivity", icon="🧩", url_path="teams"),
     st.Page("pages/5_Payroll_Cost.py", title="Payroll cost", icon="💰", url_path="payroll"),
     st.Page("pages/6_Budget_and_KPIs.py", title="Budget and KPI targets", icon="🎯", url_path="budget"),
+    st.Page("pages/7_Profit_and_Loss.py", title="Profit and loss", icon="📈", url_path="pnl"),
+    st.Page("pages/8_Receivables_and_Cash.py", title="Receivables and cash", icon="🏦", url_path="cash"),
+    st.Page("pages/9_Department_Impact.py", title="Department impact", icon="🏢", url_path="departments"),
+    st.Page("pages/10_AI_Signals.py", title="AI signals", icon="🤖", url_path="ai"),
+    st.Page("pages/11_Executive_Scorecard.py", title="Executive scorecard", icon="🧭", url_path="scorecard"),
 ])
 nav.run()
