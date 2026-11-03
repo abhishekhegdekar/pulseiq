@@ -1,7 +1,5 @@
 # "Think for yourself" answers (Phase 1)
 
-> These are my decisions. Rewrite them in your own words before the report: you must be able to defend each one in the demo.
-
 ## Task 1 - A feed arrives with a new, unexpected column. Stop, warn or ignore?
 **Warn and continue, but do not load the new column.** The rows are still good for the columns we
 promised, so stopping would block every dashboard for a column nobody uses yet. Ignoring it silently
@@ -103,31 +101,63 @@ can hide a rising cost per person. I would (1) label it "original plan (pre-free
 (current headcount × current cost per person) and show variance against both, (3) split variance into a
 headcount effect and a rate effect, so "cheaper because we could not hire" is not reported as a saving.
 
-## Task 11 - Revenue grew but margin fell. What could cause it?
-Three causes to test: payroll grew faster than revenue (compare `payroll_pct_of_revenue` month by month); a bonus or one-off cost
-landed in that month (check the ledger lines and accruals); lower-margin work replaced better work (compare revenue by service line and client).
+# "Think for yourself" answers (Phase 3)
+
+## Task 11 - Revenue grew but margin fell. List 3 causes and the data that would prove each.
+**It happened here:** from Mar to Apr 2026 revenue rose 11.4% (₹7.49 Cr to ₹8.34 Cr), but margin fell from 20.7% to 13.7%.
+
+| Possible cause | Data that would prove it |
+|---|---|
+| Payroll grew faster than revenue, for example a bonus month | Payroll as % of revenue by month (74.5% in Apr 2026, 68.4% overall) and the variable pay column |
+| A one-off cost, or a cost booked in the wrong month | Ledger lines by account and date. An ₹18,00,000 Professional Fees accrual was booked on 31 Mar and reversed on 1 Apr, which distorts both months |
+| Revenue came from lower-margin work, or vendor costs rose | Revenue by service line and client, and vendor spend by category |
+
+Over a longer view the trend is healthy: first-half revenue rose 20.9% year on year and margin rose from 16.4% to 19.0%. So I read a one-month fall as a question to check, not a problem.
 
 ## Task 12 - A big client always pays at 75 days. Is that a risk?
-Not if the terms say 75 and the client is sound: then it is a cash-planning cost. It is a risk if the terms are shorter, the balance
-is large against our cash, or the days are creeping up. I would ask finance what the agreed terms are, what credit limit applies,
-and whether the delay is a dispute or just their payment cycle.
+**It depends on the agreed terms and on how much cash depends on that client.** Paying at 75 days on 75-day terms is a cash-planning fact. Paying at 75 days on 45-day terms is a late payer, and it ties up cash.
 
-## Task 13 - Does overtime cause attrition?
-The chart cannot prove it. It may run the other way (people leave, the rest cover), and a third cause may drive both. Customer
-Support has the highest overtime share and low attrition, so it does not even hold everywhere. Test timing, and compare leavers
-and stayers inside the same eligible team.
+Our closest case is Vaigai Foods & Beverages: ₹8.42 Cr billed and paid, on 45-day terms, paying in 77.4 days on average. With ₹29.10 Cr in the bank this is not a danger today, but it is the kind of client to watch. I would ask finance:
+1. What are the agreed terms, and do we charge for late payment?
+2. Is the 75 days steady, or creeping up?
+3. Is the delay a dispute, or just their payment cycle?
+4. How much of our open receivables sits with this one client?
+
+## Task 13 - Overtime is high where attrition is high. Does overtime cause attrition?
+**The chart cannot prove that, and our data does not even show the pattern clearly.** Across the 4 overtime-eligible departments with attrition shown for all of the last 12 months, the link runs the other way (correlation −0.51), but 4 points are far too few to trust. Customer Support has the highest overtime share (2.8%) and only 5.7% attrition. Product & Design has 23.7% attrition with no overtime pay.
+
+Other explanations: people leave and the rest cover their work (reverse cause), a hard manager or shift pattern drives both (a third cause), or only some roles can earn overtime (eligibility). To test it I would check whether overtime rises before exits or after, compare leavers and stayers in the same team, and read the exit reasons.
+
+**Join order:** headcount is the spine, with one row per department and month. Payroll, attendance, leave and tasks are each summed to that grain first, then LEFT JOINed on month and department, so no row can multiply. I check that totals are equal before and after the join.
+
+**Which month does a sprint's work belong to?** The reference puts tasks in the month the sprint **starts**, so Task 13 does too. I tested the start, end, due, created, started and completed dates against the reference, and only the sprint start month fits. Task 13 leaves out the 20 quarantined tasks and the reference counts them, so each remaining gap must equal those tasks exactly.
+
+Task 8, Task 10 and the scorecard's task completion keep the sprint **end** month from Phase 2, because a sprint is complete when it ends. A sprint that crosses two months can therefore sit in different months on different pages.
 
 ## Task 14 - Forecast error was 12% last month. Is that good?
-It depends on what it beats. I would need the error of a naive forecast, the error in earlier months, how far ahead it was made, and
-what decision depends on it. That is why the page compares the method with "next month equals last month".
+**A single number cannot say. I need to know what it beat, and what depends on it.** I would ask:
+1. What would a simple guess have scored? A forecast must beat "next month equals last month".
+2. How far ahead was it made? One month ahead and six months ahead are different tests.
+3. Is the error usually this size, or was it one bad month?
+4. What decision uses it? 12% may be fine for a rough hiring plan and too much for a budget.
 
-## Task 15 - Only 5 KPIs. Which 3 go?
-Remove attendance rate (stable, no red month in 18), overtime share (about 0.35% of cost) and task completion (sample feed). They
-stay on their detail pages. Keep revenue, margin, DSO, payroll vs budget and attrition.
+Our backtest shows why this matters. Trained through Sep 2025, the method averaged 6.14% error and lost to the naive guess (1.85%), because hiring had stalled and the trend line kept climbing. Trained through Mar 2026 it averaged 1.97% and beat the naive guess (2.95%). On headcount of about 400 people, 12% would be a miss of nearly 50 people, so I would not call it good here.
 
-## Task 13 - Which month does a sprint's work belong to?
-The reference puts tasks in the month the sprint **starts**, so Task 13 does too. I found this by testing start month, end month,
-due date, created date and completed date against the reference; only the start month fits. Task 13 leaves out the 20 quarantined
-tasks and the reference counts them, so each remaining gap must equal those tasks exactly.
-Task 8, Task 10 and the scorecard's task completion keep the sprint **end** month from Phase 2, because a sprint is complete when it
-ends. A sprint that crosses two months can therefore appear in different months on different pages, and only there.
+## Task 15 - The 8 KPIs, and which 3 to remove if only 5 are allowed
+| KPI | Why a founder needs it |
+|---|---|
+| Revenue | Is the business growing? |
+| Operating margin | Does that growth make money? |
+| Days sales outstanding | Is profit turning into cash, or stuck with clients? |
+| Payroll cost vs budget | Payroll is over 80% of all cost, so it is the main thing leaders control. |
+| Attendance rate | Is the delivery capacity we pay for really available? |
+| Overtime share | Is the team being stretched in a way that costs money? |
+| Monthly attrition | Are we keeping the people the business depends on? |
+| Task completion | Is planned work actually getting delivered? |
+
+**If only 5 are allowed, I remove:**
+1. **Attendance rate:** it had no red month in 18, and problems show up in delivery anyway.
+2. **Overtime share:** it was green in all 18 months and is about 0.35% of cost.
+3. **Task completion:** it was also green in all 18 months and comes from a sample feed.
+
+They stay on their detail pages. That keeps revenue, margin, DSO, payroll vs budget and attrition: growth, profit, cash, the largest cost and people.
