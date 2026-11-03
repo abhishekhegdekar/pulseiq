@@ -102,3 +102,32 @@ on the page. Missing target = "No target", suppressed small group = "Hidden", ne
 can hide a rising cost per person. I would (1) label it "original plan (pre-freeze)", (2) add a re-forecast
 (current headcount × current cost per person) and show variance against both, (3) split variance into a
 headcount effect and a rate effect, so "cheaper because we could not hire" is not reported as a saving.
+
+## Task 11 - Revenue grew but margin fell. What could cause it?
+Three causes to test: payroll grew faster than revenue (compare `payroll_pct_of_revenue` month by month); a bonus or one-off cost
+landed in that month (check the ledger lines and accruals); lower-margin work replaced better work (compare revenue by service line and client).
+
+## Task 12 - A big client always pays at 75 days. Is that a risk?
+Not if the terms say 75 and the client is sound: then it is a cash-planning cost. It is a risk if the terms are shorter, the balance
+is large against our cash, or the days are creeping up. I would ask finance what the agreed terms are, what credit limit applies,
+and whether the delay is a dispute or just their payment cycle.
+
+## Task 13 - Does overtime cause attrition?
+The chart cannot prove it. It may run the other way (people leave, the rest cover), and a third cause may drive both. Customer
+Support has the highest overtime share and low attrition, so it does not even hold everywhere. Test timing, and compare leavers
+and stayers inside the same eligible team.
+
+## Task 14 - Forecast error was 12% last month. Is that good?
+It depends on what it beats. I would need the error of a naive forecast, the error in earlier months, how far ahead it was made, and
+what decision depends on it. That is why the page compares the method with "next month equals last month".
+
+## Task 15 - Only 5 KPIs. Which 3 go?
+Remove attendance rate (stable, no red month in 18), overtime share (about 0.35% of cost) and task completion (sample feed). They
+stay on their detail pages. Keep revenue, margin, DSO, payroll vs budget and attrition.
+
+## Task 13 - Which month does a sprint's work belong to?
+The reference puts tasks in the month the sprint **starts**, so Task 13 does too. I found this by testing start month, end month,
+due date, created date and completed date against the reference; only the start month fits. Task 13 leaves out the 20 quarantined
+tasks and the reference counts them, so each remaining gap must equal those tasks exactly.
+Task 8, Task 10 and the scorecard's task completion keep the sprint **end** month from Phase 2, because a sprint is complete when it
+ends. A sprint that crosses two months can therefore appear in different months on different pages, and only there.
