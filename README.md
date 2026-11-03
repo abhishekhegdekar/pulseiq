@@ -22,14 +22,23 @@ automatic quality checks, defines every company metric once, and shows it on a S
 | 9 Payroll cost | Payroll cost | Gross, net, employer cost, cost per employee, trend, departments, job levels; **reconciled 18/18 months** with the answer key, excluded rows listed | `python -m pipeline.reconcile_payroll`, [docs/payroll_reconciliation.md](docs/payroll_reconciliation.md) |
 | 10 Budget & KPI targets | Budget and KPI targets | Variance = actual − budget (+ = overspend), traffic lights, ranking, 2 recommendations, 4 KPIs vs `kpi_targets` | `python -m tests.hand_checks_budget` (3/3) |
 
+## Phase 3 status (tag `phase-3`)
+| Task | Page | What it does | Proof |
+|---|---|---|---|
+| 11 P&L and expenses | Profit and loss | Revenue, expenses and margin by month, P&L table with a month selector, expenses by category, top 10 vendors, 3 findings; group accounts never counted | 6/6 checks inside the books tie; 12 of 18 months tie exactly to the answer key, 6 explained (key revenue includes interest income, plus the June 2026 posting) ([docs/finance_tieout.md](docs/finance_tieout.md)) |
+| 12 Receivables and cash | Receivables and cash | Open = SENT, OVERDUE, PARTIALLY_PAID; ageing buckets, days to pay by client, collections priority, cash in vs cash out | 5/5 checks tie, buckets = ledger receivables |
+| 13 Department impact | Department impact | One row per department and month; cost, overtime and attrition on one chart; aggregate first, then join | 198 rows; 13 of 17 columns match the PQ-13 reference on every row, the 4 task columns differ only by the 20 quarantined tasks, each gap explained ([docs/department_reconciliation.md](docs/department_reconciliation.md)) |
+| 14 AI signals | AI signals | Anomalies ranked by money at risk, forecast with 80% band, every chart labelled AI-generated; no forecast month has an actual yet, so a labelled backtest of the same method measures error | Backtest reproduces all 6 feed forecasts |
+| 15 Executive scorecard | Executive scorecard | 8 KPIs with value, target, trend and status, month selector, links, prints on one A4 sheet | Every value traced to a metric view; no colour without an official target |
+
 ## Tech stack
 Python 3.11+ · DuckDB · pandas · Streamlit · Plotly · Git/GitHub
 
 ## Run it locally
 1. `python3 -m venv .venv && source .venv/bin/activate`
 2. `pip install -r 05_Starter/requirements.txt`
-3. `python run_pipeline.py` (ETL → warehouse → metrics → quality checks → payroll reconciliation, about 5 seconds).
-   Step 5 needs the kit's `04_Validation_Vault/` folder in the repository folder; it is in `.gitignore` and never committed.
+3. `python run_pipeline.py` (ETL → warehouse → metrics → quality checks → payroll, finance and department reconciliation).
+   Steps 5 to 7 need the kit's `04_Validation_Vault/` folder in the repository folder; it is in `.gitignore` and never committed.
 4. `streamlit run app.py` and open http://localhost:8501
 
 ## Architecture
@@ -54,10 +63,10 @@ app.py + pages/  (Streamlit reads ONLY metrics.* and dq.*)
 |---|---|
 | `pipeline/` | contracts, ETL, warehouse, quality checks, metric builder |
 | `sql/metric_views.sql` | every metric definition |
-| `sql/tNN_*.sql` | Phase 2 task views (t06 attendance ... t10 budget), built on the metric layer |
+| `sql/tNN_*.sql` | Phase 2 and 3 task views (t06 attendance ... t15 scorecard), built on the metric layer |
 | `tests/` | ETL tests, "testing the tests" for all 14 checks, 5 hand checks |
 | `app.py`, `pages/`, `views/`, `dashboard/` | the web app |
-| `docs/` | ER diagram, contract notes, decisions (Phase 1 and 2), quality notes, hand checks, reconciliation, CEO questions |
+| `docs/` | ER diagram, contract notes, decisions (Phases 1 to 3), quality notes, hand checks, reconciliations, CEO questions |
 | `03_Data/`, `05_Starter/` | kit data and starter files (unchanged) |
 
 ## How I verified it works
@@ -68,11 +77,13 @@ app.py + pages/  (Streamlit reads ONLY metrics.* and dq.*)
 * Phase 2: 22 task views return data; `python -m tests.test_phase2` re-calculates them a second way (17/17);
   2 teams (24 numbers) and 3 budget department-months verified by hand from the raw CSVs; payroll reconciles
   18/18 months; DQ-C14 confirms no group under the minimum size in any view.
+* Phase 3: `python -m tests.test_phase3` reaches the numbers a second way, often straight from the raw CSV files (23/23).
 
 ## Limitations and next steps
-* Forecast accuracy (M28) waits for actuals after Sep 2026.
+* Forecast accuracy (M28) waits for actuals after Sep 2026. Until then the AI signals page shows a backtest, labelled as my own calculation.
+* Revenue, margin and DSO have no official target, so the scorecard shows no colour for them.
 * The calendar dimension ends in Dec 2026; forecasts for 2027 join on `forecast_month`.
 * Role-based views (admin / HR / manager / executive from `05_Starter/demo_users.csv`) are not built yet; today
   every page shows only aggregates with small groups hidden.
 * The attrition model's scores are from one date, so predictions cannot yet be checked against who actually left.
-* Phase 3: P&L and expenses, receivables and cash flow, cross-department impact, AI signals.
+* Phase 4: packaging, release and self-service.
