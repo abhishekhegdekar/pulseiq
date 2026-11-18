@@ -30,6 +30,7 @@ nav = st.navigation({
     "Insight": [
         st.Page("pages/9_Department_Impact.py", title="Department impact", icon="🏢", url_path="departments"),
         st.Page("pages/10_AI_Signals.py", title="AI signals", icon="🤖", url_path="ai"),
+        st.Page("pages/12_KPI_Explorer.py", title="KPI explorer", icon="🔎", url_path="explorer"),
     ],
 })
 

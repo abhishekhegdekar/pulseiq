@@ -35,7 +35,8 @@ automatic quality checks, defines every company metric once, and shows it on a S
 | Task | What it does | Proof |
 |---|---|---|
 | 16 Report builder & release candidate | `build_report.py` makes a 5-section PDF + Excel pack for any month with one command, stamped with period, trend window and data cut-off; scheduled monthly on GitHub Actions; every library pinned; a new department is handled (found and fixed 2 silent-drop bugs) | `python -m tests.test_new_department` (5/5), [docs/clean_machine_test.md](docs/clean_machine_test.md), [docs/release_notes_v1.0.0-rc1.md](docs/release_notes_v1.0.0-rc1.md) |
-| 17 Go-live | Public dashboard on Streamlit Community Cloud reading a public release of aggregates only (`data/published`, 0.66 MB); settings in the secret store; daily refresh that rebuilds and republishes; landing page, grouped menu, cut-off on every page | [docs/go_live.md](docs/go_live.md) (hosting comparison and choice), `python -m pipeline.publish` |
+| 17 Go-live | Public dashboard on Streamlit Community Cloud reading a public release of aggregates only (`data/published`, 0.66 MB); settings in the secret store; daily refresh that rebuilds, attacks and republishes; landing page, grouped menu, cut-off on every page | [docs/go_live.md](docs/go_live.md) (hosting comparison and choice), `python -m pipeline.publish` |
+| 18 KPI explorer with privacy | 9 metrics, company → department → team, 4 roles from `demo_users.csv` with hashed sign-in; small groups AND their complements hidden in the data; found and fixed a leak that showed one person's salary by subtraction | `python -m tests.test_privacy` (15/15), `python -m tests.test_explorer_roles` (19/19), [docs/privacy_break_it.md](docs/privacy_break_it.md) |
 
 ## Tech stack
 Python 3.12 · DuckDB · pandas · Streamlit · Plotly · matplotlib + ReportLab (PDF) · openpyxl (Excel) · GitHub Actions
@@ -157,7 +158,7 @@ app.py + pages/  (Streamlit reads ONLY metrics.* and dq.*)
 * Forecast accuracy (M28) waits for actuals after Sep 2026. Until then the AI signals page shows a backtest, labelled as my own calculation.
 * Revenue, margin and DSO have no official target, so the scorecard shows no colour for them.
 * The calendar dimension ends in Dec 2026; forecasts for 2027 join on `forecast_month`.
-* Role-based views (admin / HR / manager / executive from `05_Starter/demo_users.csv`) are not built yet; today
-  every page shows only aggregates with small groups hidden.
+* Roles apply in the KPI explorer; the other pages show department-level aggregates to everyone (small groups
+  and their complements hidden). Sign-in uses demo passwords, not company single sign-on.
 * The attrition model's scores are from one date, so predictions cannot yet be checked against who actually left.
-* Phase 4 next: self-service with roles (Task 18), API and lineage (19), board pack (20).
+* Phase 4 next: API and lineage (19), board pack (20).

@@ -37,7 +37,8 @@ release in `data/published/` (`python -m pipeline.publish`):
 |---|---|
 | Every governed metric view (`metrics.*`): aggregates with small groups hidden | Raw CSVs (7.3 MB), `raw`, `staging`, `wh`, `clean`, `quarantine`: one row per person, payslip, invoice |
 | The latest quality-check summary (`dq.v_dq_latest`, without example ids) | The 63 MB warehouse file |
-| Freshness views (`t16_report_stamp`, `t16_feed_freshness`) | `dq.dq_exceptions` (ids of bad records) and everything built from the course answer keys |
+| Freshness views (`t16_report_stamp`, `t16_feed_freshness`) and the explorer table | `dq.dq_exceptions` (ids of bad records) and everything built from the course answer keys |
+| | Legal & Compliance in department views, so Executive Office (1 person) cannot be worked out by subtraction (see docs/privacy_break_it.md) |
 
 Even if the limit were 2 MB we would publish the same thing: the dashboard needs aggregates, never rows. If one day the
 release did grow past the limit, the order to cut would be: older months of the 2020-2024 history first, then
@@ -47,14 +48,16 @@ detail views no page uses; never the privacy rules.
 
 * Nothing secret is in the repository: `.env` and `.streamlit/secrets.toml` are in `.gitignore`.
 * `.streamlit/secrets.toml.example` lists every setting; the real values live only in the platform's secret store.
-* Streamlit Cloud secrets: `PULSEIQ_DATA_SOURCE = "published"`.
+* Streamlit Cloud secrets: `PULSEIQ_DATA_SOURCE = "published"` and the `[auth]` password hashes for the four demo
+  users (made with `python -m dashboard.auth`; the passwords themselves are stored nowhere).
 * Render environment: `PULSEIQ_DATA_SOURCE=published`, `PYTHON_VERSION=3.12.13` (in `render.yaml`).
 
 ## 4. Scheduled refresh
 
 `.github/workflows/refresh_data.yml` runs **every day at 06:15 India time (00:45 UTC)**, after every merge to main
 that changes data, SQL or pipeline code, and on demand. It rebuilds the warehouse from the repository's CSV files,
-stops if a BLOCK-level quality check fails (the site keeps the last good data), writes the release, and commits `data/published/` only if the content really changed. Both hosts redeploy on
+stops if a BLOCK-level quality check fails (the site keeps the last good data), writes the release, **attacks it
+with the privacy tests**, and commits `data/published/` only if the content really changed. Both hosts redeploy on
 that commit by themselves. The dashboard sidebar and the API's `/freshness` show the cut-off and load time.
 
 ## 5. Deploy steps (done once)
