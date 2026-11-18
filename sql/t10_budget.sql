@@ -29,18 +29,25 @@ SELECT * FROM (VALUES
 -- -------------------------------------------------------------------------------------
 -- Budget vs actual per department and month (departments under 5 people hidden: one person's pay)
 -- -------------------------------------------------------------------------------------
+-- Task 16 change: payroll is joined FULL, not LEFT. Before, a department that is paid but has no budget row yet
+-- (a new department in its first month) vanished from this table AND from the company total, so payroll looked
+-- smaller than it was. Now it stays in, with budget NULL and status 'No budget'. Only months that HAVE a budget
+-- are kept, so the months shown here do not change.
 CREATE OR REPLACE VIEW clean.t10_budget_actual AS
-SELECT b.month, b.department_id, b.budget_payroll_cost AS budget,
+SELECT COALESCE(b.month, p.month) AS month, COALESCE(b.department_id, p.department_id) AS department_id,
+       b.budget_payroll_cost AS budget,
        COALESCE(p.employer_cost, 0) AS actual, COALESCE(p.employees_paid, 0) AS employees_paid,
        COALESCE(p.variable_pay, 0) AS variable_pay
 FROM wh.budget_payroll_dept_month b
-LEFT JOIN clean.t09_payroll_dept_month p USING (month, department_id);
+FULL JOIN clean.t09_payroll_dept_month p USING (month, department_id)
+WHERE COALESCE(b.month, p.month) IN (SELECT DISTINCT month FROM wh.budget_payroll_dept_month);
 
 CREATE OR REPLACE VIEW metrics.t10_budget_vs_actual AS
 SELECT x.month, x.department_id, d.department_name, x.budget, ROUND(x.actual, 2) AS actual,
        ROUND(x.actual - x.budget, 2) AS variance,                                   -- + = overspend
        ROUND(100.0 * (x.actual - x.budget) / NULLIF(x.budget, 0), 2) AS variance_pct,
-       CASE WHEN x.actual <= x.budget THEN 'Green'
+       CASE WHEN x.budget IS NULL THEN 'No budget'
+            WHEN x.actual <= x.budget THEN 'Green'
             WHEN x.actual <= x.budget * 1.02 THEN 'Amber' ELSE 'Red' END AS status,
        x.employees_paid, ROUND(x.variable_pay, 2) AS variable_pay,
        x.employees_paid AS group_size, g.min_group_size

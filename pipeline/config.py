@@ -3,9 +3,10 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]           # the repository folder
-CSV_DIR = ROOT / "03_Data" / "csv"                   # the raw exports
+CSV_DIR = Path(os.environ.get("PULSEIQ_CSV_DIR", ROOT / "03_Data" / "csv"))   # the raw exports (override only for tests)
 DB_PATH = Path(os.environ.get("PULSEIQ_DB", ROOT / "pulseiq.duckdb"))   # one-file database
 SQL_DIR = ROOT / "sql"
+REPORTS_DIR = Path(os.environ.get("PULSEIQ_REPORTS_DIR", ROOT / "reports"))   # monthly packs (Task 16), not committed
 
 # Tables that are reference / governance sheets, not data feeds. They are loaded to raw but have no contract.
 REFERENCE_TABLES = {"data_dictionary", "metric_dictionary", "data_contracts", "dq_checks_catalog"}
