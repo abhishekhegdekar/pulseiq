@@ -71,7 +71,7 @@ tt = cur.assign(**{"Team": cur.team_name, "People": cur.active_members}).set_ind
         "cancelled_tasks": "Cancelled"}).sort_values("Completion %")
 st.dataframe(tt.style.format({"Velocity (pts)": "{:,.0f}", "Completion %": "{:.1f}", "On-time %": "{:.1f}", "Pts per person": "{:.2f}",
                               "Cycle (days)": "{:.2f}"}),
-             use_container_width=True, height=36 * (len(tt) + 1) + 3)
+             width="stretch", height=36 * (len(tt) + 1) + 3)
 st.caption("Sorted by completion, lowest first. *Pts per person* is context for team size, not a ranking: "
            "a point is not the same size in every team.")
 
@@ -91,7 +91,7 @@ with left:
         marker=dict(size=7, color=[ORANGE if s == sprint else BLUE for s in by_sprint.sprint_id]),
         customdata=by_sprint.sprint_id, hovertemplate="%{customdata}: %{y:.1f}% done<extra></extra>"))
     fig.update_layout(**LAYOUT, xaxis_title="sprint", yaxis_ticksuffix="%")
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.markdown(f"**Insight:** {scope[0].upper() + scope[1:]} finished {by_sprint.completion.min():.1f}% to "
                 f"{by_sprint.completion.max():.1f}% of planned work per sprint. The selected sprint is orange.")
 with right:
@@ -101,7 +101,7 @@ with right:
                            marker_color=[ORANGE if s == sprint else BLUE for s in by_sprint.sprint_id],
                            customdata=by_sprint.sprint_id, hovertemplate="%{customdata}: %{y:,} points<extra></extra>"))
     fig.update_layout(**{**LAYOUT, "bargap": 0.25}, xaxis_title="sprint")
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.markdown(f"**Insight:** average {by_sprint.points.mean():,.0f} points a sprint. Velocity is the sum of the "
                 "selected teams; compare it with the same teams' earlier sprints, not with another team.")
 
@@ -116,7 +116,7 @@ with left:
                            customdata=by_sprint[["sprint_id", "blocked"]],
                            hovertemplate="%{customdata[0]}: %{customdata[1]} blocked (%{y:.1f}%)<extra></extra>"))
     fig.update_layout(**{**LAYOUT, "bargap": 0.25}, xaxis_title="sprint", yaxis_ticksuffix="%")
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.markdown("**Insight:** blocked = still Blocked at the 30 Sep 2026 cut-off. Old sprints with blocked tasks are "
                 "work nobody unblocked: a backlog to clear, not just a past delay.")
 
@@ -137,7 +137,7 @@ with right:
                hovertemplate="%{y}: %{x:.1f}% blocked (%{customdata[0]} tasks)<br>%{customdata[1]:.1f}% reopened<extra></extra>"),
     ])
     fig.update_layout(**{**LAYOUT, "height": 34 * len(team_all) + 40}, xaxis_ticksuffix="%")
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     rq = team_all.loc[team_all.reopened_pct.idxmax()]
     st.markdown(f"**Insight:** all 38 sprints. Reopened work is highest in **{rq.team_name}** "
                 f"({rq.reopened_pct:.1f}% of planned tasks); hover a bar for each team's reopen rate.")

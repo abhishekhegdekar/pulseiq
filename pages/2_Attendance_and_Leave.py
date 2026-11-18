@@ -102,7 +102,7 @@ fig.add_trace(go.Scatter(
     hovertemplate="%{x|%b %Y}: %{y:.1%} present<br>%{customdata[0]} working days"
                   "<br>holidays: %{customdata[1]}<br>paid leave: %{customdata[2]:,.0f} days<extra></extra>"))
 fig.update_layout(**{**LAYOUT, "margin": dict(l=8, r=8, t=24, b=8)}, yaxis_tickformat=".1%")
-st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 below = int((m.attendance_rate < target).sum())
 st.markdown(f"**Insight:** attendance stayed between **{fmt_pct(low.attendance_rate)}** and "
             f"**{fmt_pct(high.attendance_rate)}**; it was under the 94% target in **{below} of {len(m)}** months. "
@@ -122,7 +122,7 @@ if heat.department_name.nunique() > 1:
         xgap=2, ygap=2, colorbar=dict(tickformat=".0%", thickness=10, len=0.8),
         hovertemplate="%{y}, %{x|%b %Y}: %{z:.1%}<extra></extra>"))
     fig.update_layout(**{**LAYOUT, "height": max(260, 30 * len(pv) + 60), "yaxis": dict(title=None)})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.markdown("**How to read it:** darker = more people present (scale starts at 80%). A pale cell is a dip; "
                 "a pale *row* is a department that is lower all the time. Lowest at the top.")
 
@@ -136,7 +136,7 @@ with left:
                                marker=dict(size=8, color=[ORANGE if v == lw.late_rate else BLUE for v in m.late_rate]),
                                hovertemplate="%{x|%b %Y}: %{y:.1%} late<extra></extra>"))
     fig.update_layout(**LAYOUT, yaxis_tickformat=".1%")
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.markdown(f"**Insight:** {fmt_pct(m.late_rate.min())} to {fmt_pct(m.late_rate.max())} of present days start "
                 f"late: a narrow band, so lateness is steady rather than a growing habit.")
 
@@ -152,7 +152,7 @@ with right:
                                marker_color=[ORANGE if v == ow.ot_per_emp else BLUE for v in m.ot_per_emp],
                                hovertemplate="%{x|%b %Y}: %{y:.2f} h per person<extra></extra>"))
         fig.update_layout(**{**LAYOUT, "bargap": 0.35})
-        st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+        st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
         st.markdown(f"**Insight:** {int(tot.overtime_hours):,} overtime hours in the period, "
                     f"{ow.ot_per_emp / (tot.overtime_hours / tot.employees):.1f}x the period average in the peak month.")
 
@@ -170,7 +170,7 @@ fig = go.Figure([go.Bar(x=lv.index, y=lv[c], name=c, marker_color=CATEGORICAL[i]
                  for i, c in enumerate(ORDER)])
 fig.update_layout(**{**LAYOUT, "barmode": "stack", "bargap": 0.3, "showlegend": True,
                      "legend": dict(orientation="h", y=1.1, x=0, traceorder="normal")})
-st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 peak_m = lv.sum(axis=1).idxmax()
 st.markdown(f"**Insight:** the busiest leave month was **{fmt_month(peak_m)}** ({int(lv.loc[peak_m].sum()):,} days, "
             f"of which {int(lv.loc[peak_m, 'Earned']):,} earned leave). Leave is counted on the working days it "
@@ -217,7 +217,7 @@ else:
     st.dataframe(t.style.format({"Share of working days": "{:.0%}", "Rate this month": "{:.1%}", "Own average": "{:.1%}",
                                  "Change (pts)": "{:+.1f}", "Contribution to company (pts)": "{:+.2f}",
                                  "Paid leave days": "{:,.0f}"}),
-                 use_container_width=True)
+                 width="stretch")
     st.caption("Check the department with the biggest contribution first (it moves the company number), then the one "
                "with the biggest own change (it may be a local problem hidden by its size).")
 
@@ -294,4 +294,4 @@ with st.expander("Rules and where these numbers come from"):
 | Leave vs attendance check | `metrics.t06_leave_vs_attendance` |
 """)
     st.dataframe(query("SELECT * FROM metrics.t06_leave_vs_attendance ORDER BY month"), hide_index=True,
-                 use_container_width=True)
+                 width="stretch")

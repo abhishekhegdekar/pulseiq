@@ -33,4 +33,4 @@ c2.metric("Passed", passed)
 c3.metric("Blocking failures", int(((dq.status == "FAIL") & (dq.action == "BLOCK")).sum()))
 st.caption("Failing checks with action EXCLUDE_ROWS have their bad rows left out of every metric. "
            "ALERT and WARN failures are reported to the data owner.")
-st.dataframe(dq, hide_index=True, use_container_width=True, height=36 * (len(dq) + 1) + 3)
+st.dataframe(dq, hide_index=True, width="stretch", height=36 * (len(dq) + 1) + 3)
