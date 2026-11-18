@@ -1,0 +1,73 @@
+# Task 16 (PQ-16) - Scheduled monthly report pack
+#
+# WHEN IT RUNS
+#   Automatically at 03:30 UTC (09:00 India time) on the 3rd of every month: by then the month-end payroll and the
+#   ledger close are in. You can also run it any time: GitHub -> Actions -> "Monthly report pack" -> Run workflow,
+#   and type a month (YYYY-MM), or leave it empty for the latest complete month.
+#
+# WHAT IT DOES (on a brand-new Ubuntu machine, so every run is also a clean-machine test of the README steps)
+#   1. installs the exact versions from requirements.txt on Python 3.12
+#   2. builds the warehouse from the CSV files in the repository   (python run_pipeline.py)
+#   3. builds the PDF + Excel pack                                   (python build_report.py)
+#   4. keeps the pack as a downloadable artifact for 90 days (Actions -> the run -> Artifacts)
+#
+# No secrets are needed: the data is in the repository and nothing is sent anywhere.
+
+name: Monthly report pack
+
+on:
+  schedule:
+    - cron: "30 3 3 * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month to build, YYYY-MM (empty = latest complete month)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build-pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the code and data
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0          # tags too, so the pack can print its release version
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install pinned libraries
+        run: pip install -r requirements.txt
+
+      - name: Build the warehouse (ETL, warehouse, metrics, quality checks)
+        run: python run_pipeline.py
+
+      - name: Build the report pack
+        env:
+          MONTH: ${{ github.event.inputs.month }}
+        run: |
+          if [ -n "$MONTH" ]; then python build_report.py --month "$MONTH"; else python build_report.py; fi
+
+      - name: Write a summary on the run page
+        run: |
+          echo "### PulseIQ monthly pack" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          ls -l reports/ | tail -n +2 | awk '{print "- " $NF " (" int($5/1024) " KB)"}' >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "Download it from **Artifacts** below." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the pack as a download
+        uses: actions/upload-artifact@v7
+        with:
+          name: pulseiq-monthly-pack
+          path: reports/PulseIQ_Monthly_Pack_*
+          retention-days: 90
+          if-no-files-found: error
