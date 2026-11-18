@@ -225,3 +225,10 @@ screen others can open. The metric dictionary sets 10 as the minimum group for a
 says why. The manager looks at the department rate and talks to HR about their own team. The bigger lesson from
 breaking it on purpose: hiding small groups is not enough when the total is shown too (Executive Office's single salary
 could be worked out); fixed with complementary suppression. docs/privacy_break_it.md.
+
+## Task 19 - A column is renamed in the raw feed. Which metrics break?
+From the lineage (docs/lineage.md, generated from pipeline/lineage.py): `fact_ledger.account_code` or
+`signed_amount_debit_positive` breaks revenue and DSO (and every P&L number); `fact_headcount_monthly.department_id`,
+`exits` or `headcount_end` breaks headcount and attrition; `fact_payroll.employer_cost` or `employee_key` breaks payroll
+cost. In practice none of them breaks silently: a renamed column is a missing contract column, so the ETL stops the
+load (tested in tests/test_etl.py), the refresh fails loudly and the live site keeps the last good release.
