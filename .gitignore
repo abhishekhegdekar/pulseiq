@@ -22,3 +22,6 @@ __MACOSX/
 
 # Task 16: monthly report packs are build output, rebuilt by: python build_report.py
 reports/
+
+# Office lock files (created while a document is open)
+~$*

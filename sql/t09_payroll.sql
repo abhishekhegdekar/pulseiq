@@ -28,7 +28,7 @@ SELECT p.month, p.department_id, d.department_name, p.employees_paid,
        ROUND(p.gross_pay, 2) AS gross_pay, ROUND(p.net_pay, 2) AS net_pay, ROUND(p.employer_cost, 2) AS employer_cost,
        ROUND(p.fixed_pay, 2) AS fixed_pay, ROUND(p.variable_pay, 2) AS variable_pay, ROUND(p.overtime_pay, 2) AS overtime_pay,
        ROUND(p.employee_deductions, 2) AS employee_deductions, ROUND(p.employer_contributions, 2) AS employer_contributions,
-       ROUND(p.employer_cost / NULLIF(p.employees_paid, 0), 2) AS cost_per_employee,            -- M10
+       ROUND(ROUND(p.employer_cost, 2) / NULLIF(p.employees_paid, 0), 2) AS cost_per_employee,            -- M10
        p.employees_paid AS group_size, g.min_group_size
 FROM clean.t09_payroll_dept_month p
 JOIN wh.dim_department d USING (department_id)
@@ -41,14 +41,14 @@ SELECT month, SUM(employees_paid) AS employees_paid,
        ROUND(SUM(fixed_pay), 2) AS fixed_pay, ROUND(SUM(variable_pay), 2) AS variable_pay,
        ROUND(SUM(overtime_pay), 2) AS overtime_pay, ROUND(SUM(employee_deductions), 2) AS employee_deductions,
        ROUND(SUM(employer_contributions), 2) AS employer_contributions,
-       ROUND(SUM(employer_cost) / NULLIF(SUM(employees_paid), 0), 2) AS cost_per_employee
+       ROUND(ROUND(SUM(employer_cost), 2) / NULLIF(SUM(employees_paid), 0), 2) AS cost_per_employee
 FROM clean.t09_payroll_dept_month GROUP BY 1;
 
 -- Cost by job level (role level from dim_role), company-wide, groups under 5 people hidden
 CREATE OR REPLACE VIEW metrics.t09_payroll_level_month AS
 SELECT date_trunc('month', p.period_end_date)::DATE AS month, 'L' || r.level AS job_level,
        COUNT(DISTINCT p.employee_id) AS employees_paid, ROUND(SUM(p.employer_cost), 2) AS employer_cost,
-       ROUND(SUM(p.employer_cost) / COUNT(DISTINCT p.employee_id), 2) AS cost_per_employee,
+       ROUND(ROUND(SUM(p.employer_cost), 2) / COUNT(DISTINCT p.employee_id), 2) AS cost_per_employee,
        COUNT(DISTINCT p.employee_id) AS group_size, MAX(g.min_group_size) AS min_group_size
 FROM clean.fact_payroll p
 JOIN wh.dim_role r USING (role_id)

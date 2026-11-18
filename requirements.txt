@@ -13,3 +13,5 @@ openpyxl==3.1.5
 fastapi==0.151.0
 uvicorn==0.54.0
 httpx==0.28.1
+python-pptx==1.0.2
+tabulate==0.10.0
