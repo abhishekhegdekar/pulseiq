@@ -44,8 +44,8 @@ flowchart LR
 |---|---|
 | Raw file | `03_Data/csv/fact_headcount_monthly.csv`: `month_start_date`, `department_id`, `headcount_start`, `headcount_end` |
 | Raw file | `03_Data/csv/dim_department.csv`: `department_id`, `department_name` |
-| ETL | pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.<table>, failures -> quarantine.<table> |
-| Warehouse | pipeline/warehouse.py: primary keys, employee_key history, orphan check -> wh.<table> |
+| ETL | pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.(same table name), failures -> quarantine.(same table name) |
+| Warehouse | pipeline/warehouse.py: primary keys, employee_key history, orphan check -> wh.(same table name) |
 | Quality checks | DQ-C13 Pipeline freshness (BLOCK); DQ-C14 Minimum group size (BLOCK: no small group may reach a metric view) |
 | Clean layer | (reads the warehouse directly) |
 | Metric views | `metrics.m01_headcount`, `metrics.m01_headcount_company` |
@@ -81,8 +81,8 @@ flowchart LR
 |---|---|
 | Raw file | `03_Data/csv/fact_headcount_monthly.csv`: `month_start_date`, `department_id`, `exits`, `headcount_end` |
 | Raw file | `03_Data/csv/dim_department.csv`: `department_id`, `department_name` |
-| ETL | pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.<table>, failures -> quarantine.<table> |
-| Warehouse | pipeline/warehouse.py: primary keys, employee_key history, orphan check -> wh.<table> |
+| ETL | pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.(same table name), failures -> quarantine.(same table name) |
+| Warehouse | pipeline/warehouse.py: primary keys, employee_key history, orphan check -> wh.(same table name) |
 | Quality checks | DQ-C13 Pipeline freshness (BLOCK); DQ-C14 Minimum group size (BLOCK: no small group may reach a metric view) |
 | Clean layer | (reads the warehouse directly) |
 | Metric views | `metrics.m05_attrition_rate_rolling_12m`, `metrics.m05_attrition_rate_rolling_12m_company` |
@@ -128,8 +128,8 @@ flowchart LR
 | Raw file | `03_Data/csv/fact_payroll.csv`: `payroll_item_id`, `run_id`, `employee_id`, `employee_key`, `period_end_date`, `employer_cost` |
 | Raw file | `03_Data/csv/dim_employee.csv`: `employee_key`, `employee_id`, `department_id` |
 | Raw file | `03_Data/csv/dim_department.csv`: `department_id`, `department_name` |
-| ETL | pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.<table>, failures -> quarantine.<table> |
-| Warehouse | pipeline/warehouse.py: primary keys, employee_key history, orphan check -> wh.<table> |
+| ETL | pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.(same table name), failures -> quarantine.(same table name) |
+| Warehouse | pipeline/warehouse.py: primary keys, employee_key history, orphan check -> wh.(same table name) |
 | Quality checks | DQ-C03 Unique payroll rows (EXCLUDE_ROWS: 2 duplicates left out); DQ-C04 No orphan employees (EXCLUDE_ROWS: 2 payroll rows left out); DQ-C01 Payroll equals ledger (ALERT: reported, rows kept); DQ-C14 Minimum group size (BLOCK: no small group may reach a metric view) |
 | Clean layer | `clean.fact_payroll`, `clean.payroll_dept_month`, `clean.t09_payroll_dept_month` |
 | Metric views | `metrics.m09_payroll_cost`, `metrics.m09_payroll_cost_company`, `metrics.t09_payroll_company_month`, `metrics.t10_budget_vs_actual_company`, `metrics.t15_scorecard` |
@@ -163,8 +163,8 @@ flowchart LR
 | Step | What |
 |---|---|
 | Raw file | `03_Data/csv/fact_ledger.csv`: `posting_period`, `account_code`, `signed_amount_debit_positive` |
-| ETL | pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.<table>, failures -> quarantine.<table> |
-| Warehouse | pipeline/warehouse.py: primary keys, employee_key history, orphan check -> wh.<table> |
+| ETL | pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.(same table name), failures -> quarantine.(same table name) |
+| Warehouse | pipeline/warehouse.py: primary keys, employee_key history, orphan check -> wh.(same table name) |
 | Quality checks | DQ-C02 Ledger balanced (BLOCK: load stops); DQ-C13 Pipeline freshness (BLOCK) |
 | Clean layer | `clean.ledger_month` |
 | Metric views | `metrics.m16_revenue`, `metrics.t11_pnl_month`, `metrics.t15_scorecard` |
@@ -200,8 +200,8 @@ flowchart LR
 |---|---|
 | Raw file | `03_Data/csv/fact_ledger.csv`: `entry_date`, `account_code`, `source_type`, `debit`, `signed_amount_debit_positive` |
 | Raw file | `03_Data/csv/dim_date.csv`: `month_start_date`, `month_end_date` |
-| ETL | pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.<table>, failures -> quarantine.<table> |
-| Warehouse | pipeline/warehouse.py: primary keys, employee_key history, orphan check -> wh.<table> |
+| ETL | pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.(same table name), failures -> quarantine.(same table name) |
+| Warehouse | pipeline/warehouse.py: primary keys, employee_key history, orphan check -> wh.(same table name) |
 | Quality checks | DQ-C02 Ledger balanced (BLOCK: load stops); DQ-C13 Pipeline freshness (BLOCK) |
 | Clean layer | (reads the warehouse directly) |
 | Metric views | `metrics.m20_dso`, `metrics.t15_scorecard` |

@@ -81,8 +81,8 @@ LINEAGE = {
     },
 }
 
-ETL = "pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.<table>, failures -> quarantine.<table>"
-WAREHOUSE = "pipeline/warehouse.py: primary keys, employee_key history, orphan check -> wh.<table>"
+ETL = "pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.(same table name), failures -> quarantine.(same table name)"
+WAREHOUSE = "pipeline/warehouse.py: primary keys, employee_key history, orphan check -> wh.(same table name)"
 
 
 def for_api(metric_id: str) -> dict:
