@@ -205,3 +205,16 @@ a browser engine that is slow and fragile on a server; matplotlib draws the same
 My Mac runs Python 3.15, but the pinned `duckdb==1.5.6` has no Linux install file for 3.15, so GitHub Actions and
 hosting would fail. I standardised on Python 3.12 (supported by every pinned library on Windows, macOS and Linux) and
 wrote it in the README. The clean-machine run is what showed this.
+
+## Task 17 - The platform limits the file to 200 MB. What do you publish and what do you leave out?
+I publish only the governed metric views and the latest quality summary: 86 small Parquet files, about 0.66 MB.
+I leave out the raw files, the warehouse (63 MB) and every table with one row per person, payslip or invoice, plus
+anything built from the course answer keys. The limit was never the reason: the live site needs aggregates, not rows,
+so I would publish the same even with a 2 MB limit. If the release ever grew too big I would drop the oldest history
+first, never a privacy rule. Full table: docs/go_live.md.
+
+## Task 17 - Which host, and a paid plan or not?
+Streamlit Community Cloud for the dashboard (runs the app as it is, deploys from our private repo, public link,
+secret store) and Render's free web service for the API from the same repo. Both sleep when idle (12 hours / 15
+minutes). For a training project a one-minute wake-up is fine; if managers depended on it every morning I would pay
+for an always-on instance (Render from $7 a month), because a slow first page costs more than that in lost trust.

@@ -9,7 +9,7 @@ Reads ONLY metric views and the dq.* reconciliation tables (dashboard/db.py refu
 import plotly.graph_objects as go
 import streamlit as st
 
-from dashboard.db import query
+from dashboard.db import answer_key_note, query
 from dashboard.style import BLUE, GREY, LAYOUT, ORANGE, PLOTLY_CONFIG, fmt_inr, fmt_month
 
 st.title("Payroll cost")
@@ -151,7 +151,7 @@ try:
     eff = query("SELECT * FROM dq.payroll_exclusion_effect ORDER BY check_id")
     exc = query("SELECT payroll_item_id, check_id, month, department_name, run_id FROM dq.payroll_excluded_rows")
 except Exception:
-    st.warning("Reconciliation not run yet: copy 04_Validation_Vault from the kit, then run `python run_pipeline.py`.")
+    st.warning(answer_key_note("Reconciliation not run yet: copy 04_Validation_Vault from the kit, then run `python run_pipeline.py`."))
     st.stop()
 okm = int((rec.payroll_status == "RECONCILED").sum())
 before = int((rec.diff_gross_before.abs() > 0.01).sum())

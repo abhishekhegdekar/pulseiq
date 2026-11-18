@@ -1,0 +1,507 @@
+{
+  "published_at_utc": "2026-11-18T11:49:41Z",
+  "data_cutoff": "2026-09-30",
+  "source_load_run_id": "RUN-20261118-114936-361b",
+  "source_loaded_at_utc": "2026-11-18 11:49:38.101790",
+  "total_bytes": 645263,
+  "files": {
+    "dq__v_dq_latest.parquet": {
+      "object": "dq.v_dq_latest",
+      "rows": 14,
+      "bytes": 5580,
+      "content_hash": "c0d3f71e9f8a974b490c0d91f617e412a81909c5991ca129b817624da582611b"
+    },
+    "metrics__m01_headcount.parquet": {
+      "object": "metrics.m01_headcount",
+      "rows": 810,
+      "bytes": 7492,
+      "content_hash": "7ac3ff866f47275cb7c6c7c0635f56e09ab95683757148259f80531a3a824c51"
+    },
+    "metrics__m01_headcount_by_location_tier.parquet": {
+      "object": "metrics.m01_headcount_by_location_tier",
+      "rows": 885,
+      "bytes": 8200,
+      "content_hash": "2b205657847396a522c35654e9ab708c2ecfe5a813c8d8476a7a16399da180fb"
+    },
+    "metrics__m01_headcount_by_location_tier_company.parquet": {
+      "object": "metrics.m01_headcount_by_location_tier_company",
+      "rows": 243,
+      "bytes": 5581,
+      "content_hash": "46cdb81eb1ba86dd6ce1ae8fb03ad143498695257bc7af6474dd8ecd0d5fc6e1"
+    },
+    "metrics__m01_headcount_by_work_mode.parquet": {
+      "object": "metrics.m01_headcount_by_work_mode",
+      "rows": 1386,
+      "bytes": 8851,
+      "content_hash": "32b65cf42cc294c1d6c5598bd54f5abbe29dc8c0ce164631734ad374f762901d"
+    },
+    "metrics__m01_headcount_by_work_mode_company.parquet": {
+      "object": "metrics.m01_headcount_by_work_mode_company",
+      "rows": 243,
+      "bytes": 5806,
+      "content_hash": "13b3dc9751ff4173ba125a1814188a588316aa26590f8478127ebdc1376374a4"
+    },
+    "metrics__m01_headcount_company.parquet": {
+      "object": "metrics.m01_headcount_company",
+      "rows": 81,
+      "bytes": 5452,
+      "content_hash": "442ff5339fba6291693acc296b1eb9811e5d8b59004173af83c2042b2d30bd49"
+    },
+    "metrics__m02_hires.parquet": {
+      "object": "metrics.m02_hires",
+      "rows": 810,
+      "bytes": 6733,
+      "content_hash": "68766af203e8ca1c1aa096a73ccb41c06f5e401bf1d38f8388c942427ec523bb"
+    },
+    "metrics__m02_m03_hires_exits_company.parquet": {
+      "object": "metrics.m02_m03_hires_exits_company",
+      "rows": 81,
+      "bytes": 5515,
+      "content_hash": "32107bad90156e98d1fab97eddeca096e750c000fee231ddebf154871aa2c37f"
+    },
+    "metrics__m03_exits.parquet": {
+      "object": "metrics.m03_exits",
+      "rows": 810,
+      "bytes": 6630,
+      "content_hash": "e3a1b41f72202c051e8d8843a52cb2e4e93aad101f9167db0cf3ee14e37ff86a"
+    },
+    "metrics__m04_attrition_rate_monthly.parquet": {
+      "object": "metrics.m04_attrition_rate_monthly",
+      "rows": 646,
+      "bytes": 10012,
+      "content_hash": "884c80b2ed7ed9a469b24157bab4866c083cd64bdedbe539f59fc06fc5557a14"
+    },
+    "metrics__m04_attrition_rate_monthly_company.parquet": {
+      "object": "metrics.m04_attrition_rate_monthly_company",
+      "rows": 81,
+      "bytes": 4650,
+      "content_hash": "461c32d3c02ea162814b66e8ae210ef3cf6d36255d8f719cc757ba557731b8d8"
+    },
+    "metrics__m05_attrition_rate_rolling_12m.parquet": {
+      "object": "metrics.m05_attrition_rate_rolling_12m",
+      "rows": 560,
+      "bytes": 12558,
+      "content_hash": "82ffcca3e6f3c81d0990b90e6cee262ba3c68585ca3cc488358cdd2ec57df601"
+    },
+    "metrics__m05_attrition_rate_rolling_12m_company.parquet": {
+      "object": "metrics.m05_attrition_rate_rolling_12m_company",
+      "rows": 70,
+      "bytes": 4774,
+      "content_hash": "8fc378bff138f2b40cb46997149e209fe05ac681b717ac5ea14ddd5bf47bc721"
+    },
+    "metrics__m06_voluntary_attrition_rate.parquet": {
+      "object": "metrics.m06_voluntary_attrition_rate",
+      "rows": 560,
+      "bytes": 12659,
+      "content_hash": "4691347784a2fc2feb16ce5caec4346e6b14acdda555935fbf39f18a1f22592b"
+    },
+    "metrics__m07_gross_pay.parquet": {
+      "object": "metrics.m07_gross_pay",
+      "rows": 180,
+      "bytes": 6326,
+      "content_hash": "49b567992296e1a9aa6ea7fb67da3d3783123c8ff06fb8a23082b7840de69b33"
+    },
+    "metrics__m08_net_pay.parquet": {
+      "object": "metrics.m08_net_pay",
+      "rows": 180,
+      "bytes": 6296,
+      "content_hash": "c7392ee3144afd2567d2c0e76c466e909026b2fa571d5843b7dd474e505a9a78"
+    },
+    "metrics__m09_payroll_cost.parquet": {
+      "object": "metrics.m09_payroll_cost",
+      "rows": 180,
+      "bytes": 6347,
+      "content_hash": "8467374ecb5e8a2ae00950a6266ad8e86d971276f1811a742557faddb5bc117f"
+    },
+    "metrics__m09_payroll_cost_company.parquet": {
+      "object": "metrics.m09_payroll_cost_company",
+      "rows": 18,
+      "bytes": 4260,
+      "content_hash": "1c0148d153724707fb6e6ce1f7aa2cb19e8cc58909c467fb98c78c4bc2b12758"
+    },
+    "metrics__m10_cost_per_head.parquet": {
+      "object": "metrics.m10_cost_per_head",
+      "rows": 180,
+      "bytes": 7188,
+      "content_hash": "64385c19094386839465d40c7b0439d3d824b5c4e28a5f0616d1c87d7f565cd1"
+    },
+    "metrics__m11_overtime_share.parquet": {
+      "object": "metrics.m11_overtime_share",
+      "rows": 180,
+      "bytes": 5426,
+      "content_hash": "b97d5065b90b0427f1229bc12de0c10251446597404553dc0c0de99febd83b6e"
+    },
+    "metrics__m12_variable_pay_share.parquet": {
+      "object": "metrics.m12_variable_pay_share",
+      "rows": 180,
+      "bytes": 5445,
+      "content_hash": "582a36c95b38571b9c9512c9f69d9f18d80e4d6e0d9210aae59e6700a3ceef2a"
+    },
+    "metrics__m13_attendance_rate.parquet": {
+      "object": "metrics.m13_attendance_rate",
+      "rows": 180,
+      "bytes": 6400,
+      "content_hash": "04921d7a7f4d9ff948d9f596a8ab3f9c124ab3e3a64846e07a9f9c90ff073d83"
+    },
+    "metrics__m14_late_arrival_rate.parquet": {
+      "object": "metrics.m14_late_arrival_rate",
+      "rows": 180,
+      "bytes": 6277,
+      "content_hash": "999823cd3835b187b5e2f88b7447840bc36fb3313e1a9fc7571c235906997156"
+    },
+    "metrics__m15_lop_days.parquet": {
+      "object": "metrics.m15_lop_days",
+      "rows": 180,
+      "bytes": 5219,
+      "content_hash": "6b41e0969495249256827679ae6bb2fc14daceebb975cb4e0e34ed93075e0732"
+    },
+    "metrics__m16_revenue.parquet": {
+      "object": "metrics.m16_revenue",
+      "rows": 18,
+      "bytes": 2066,
+      "content_hash": "2410fdef23b98054a29ca48b63736eb74e87d30d5f04e07415f9b8fe2f3346cd"
+    },
+    "metrics__m17_net_profit.parquet": {
+      "object": "metrics.m17_net_profit",
+      "rows": 18,
+      "bytes": 2119,
+      "content_hash": "7f9e0004822b0ddf553840bd42c652da2c8e0d0552bdf589edf097aa3c15a14f"
+    },
+    "metrics__m18_operating_margin.parquet": {
+      "object": "metrics.m18_operating_margin",
+      "rows": 18,
+      "bytes": 2188,
+      "content_hash": "b72e40a28a2298b285288b076e4a1892f2c521ccfdcaf861ad6b3746f1813f02"
+    },
+    "metrics__m19_payroll_pct_of_revenue.parquet": {
+      "object": "metrics.m19_payroll_pct_of_revenue",
+      "rows": 18,
+      "bytes": 3624,
+      "content_hash": "249f34c9eddc9376e76cc376762224331b6ae6ff2c1bfca1fef250b76cefb481"
+    },
+    "metrics__m20_dso.parquet": {
+      "object": "metrics.m20_dso",
+      "rows": 16,
+      "bytes": 3532,
+      "content_hash": "da358c9443f1c0365130bc7648f232d93cfa4a178c5333850e6ae4a6df36a5fc"
+    },
+    "metrics__m21_overdue_receivables.parquet": {
+      "object": "metrics.m21_overdue_receivables",
+      "rows": 9,
+      "bytes": 3994,
+      "content_hash": "71bc5320e6b02f05446eaab3c38a9ac841149af0dca1fc808007102188a48786"
+    },
+    "metrics__m22_task_completion_rate.parquet": {
+      "object": "metrics.m22_task_completion_rate",
+      "rows": 608,
+      "bytes": 12460,
+      "content_hash": "1dcc6553f7a5412cfbe0bc94404291ab8f2bb1cd1f5a1ddbeee11b0f4a33437d"
+    },
+    "metrics__m23_on_time_delivery_rate.parquet": {
+      "object": "metrics.m23_on_time_delivery_rate",
+      "rows": 608,
+      "bytes": 11858,
+      "content_hash": "9ad1af7261157f54ca48d42d8bb4e64037169068aee95351d41618ee0c0dca2f"
+    },
+    "metrics__m24_velocity.parquet": {
+      "object": "metrics.m24_velocity",
+      "rows": 608,
+      "bytes": 6895,
+      "content_hash": "fe35cbfe174fb88d07c5c889f07e498b2210c02f035218aece2cd3224d1778b8"
+    },
+    "metrics__m25_avg_cycle_time.parquet": {
+      "object": "metrics.m25_avg_cycle_time",
+      "rows": 608,
+      "bytes": 8945,
+      "content_hash": "746342296799c548f301c69cb6ceb0820f8d15a50cea92432b21fca7649deaae"
+    },
+    "metrics__m26_anomaly_flag_rate.parquet": {
+      "object": "metrics.m26_anomaly_flag_rate",
+      "rows": 36,
+      "bytes": 4129,
+      "content_hash": "fc8ee5366e21811f1c6a083deb340f17f63305fea196272ee90dab968a274bfc"
+    },
+    "metrics__m27_high_risk_share.parquet": {
+      "object": "metrics.m27_high_risk_share",
+      "rows": 10,
+      "bytes": 5209,
+      "content_hash": "bd98ea033ff16fa6417bcb96b2d69e3de9487c6718c9199b1c703542fbd0ab1c"
+    },
+    "metrics__m28_forecast_mape.parquet": {
+      "object": "metrics.m28_forecast_mape",
+      "rows": 66,
+      "bytes": 4521,
+      "content_hash": "03fcec3181a1dcb80e3efb611ecb45787b2c56941b7bc5aafe2cc5952ae088df"
+    },
+    "metrics__metric_catalog.parquet": {
+      "object": "metrics.metric_catalog",
+      "rows": 28,
+      "bytes": 10665,
+      "content_hash": "72912ffdca11fa1eb1cc57960c7e0cb5d74555ee8e7e694a3bbb84b463e9076e"
+    },
+    "metrics__metric_min_group.parquet": {
+      "object": "metrics.metric_min_group",
+      "rows": 28,
+      "bytes": 1901,
+      "content_hash": "40e1c20e8805b9d7c4ffe211067294e7fbaba9f367dabf6d5bb50d7b936d2096"
+    },
+    "metrics__t06_attendance_company_month.parquet": {
+      "object": "metrics.t06_attendance_company_month",
+      "rows": 18,
+      "bytes": 12801,
+      "content_hash": "5353ec00dcdea44bd756a0f2d3fb7a646b80a388bd73f96ac9e2ae796801bdb3"
+    },
+    "metrics__t06_attendance_dept_month.parquet": {
+      "object": "metrics.t06_attendance_dept_month",
+      "rows": 180,
+      "bytes": 22824,
+      "content_hash": "32a67dbb457f03de90338b204fbd2737dcd95e42b4d602c69eb2a3b8283ff346"
+    },
+    "metrics__t06_calendar_month.parquet": {
+      "object": "metrics.t06_calendar_month",
+      "rows": 18,
+      "bytes": 4653,
+      "content_hash": "2d1ea71ea715cf5a0a9ddb9a70855d6b2ddb66589b4048d81102829056aed54e"
+    },
+    "metrics__t06_leave_days_by_type.parquet": {
+      "object": "metrics.t06_leave_days_by_type",
+      "rows": 626,
+      "bytes": 7157,
+      "content_hash": "095676404f14e03d9045a037b8cb94cd8a211a89113b2dc4f07b27d9cf56a04b"
+    },
+    "metrics__t06_leave_days_by_type_company.parquet": {
+      "object": "metrics.t06_leave_days_by_type_company",
+      "rows": 90,
+      "bytes": 3012,
+      "content_hash": "066e18d24e206c8a52b3f05fc8920aca9eabc02375c44b45c4639d38e918f418"
+    },
+    "metrics__t06_leave_vs_attendance.parquet": {
+      "object": "metrics.t06_leave_vs_attendance",
+      "rows": 18,
+      "bytes": 4262,
+      "content_hash": "329d355228e1a495627b3175c3d490553a71c51e20bc3cb25869e9275d78ab7a"
+    },
+    "metrics__t07_attrition_12m_dept.parquet": {
+      "object": "metrics.t07_attrition_12m_dept",
+      "rows": 560,
+      "bytes": 16979,
+      "content_hash": "848b8c66afbb5781c34ad3ee28f6fe596e7a7cb934df25c0667c21dbbd888df4"
+    },
+    "metrics__t07_exits_by_tenure_company.parquet": {
+      "object": "metrics.t07_exits_by_tenure_company",
+      "rows": 220,
+      "bytes": 5325,
+      "content_hash": "5ddaea045f5e49413c3e05d531533e608c4f631f1ebeba0f6a19f34b72183dd7"
+    },
+    "metrics__t07_exits_company_month.parquet": {
+      "object": "metrics.t07_exits_company_month",
+      "rows": 81,
+      "bytes": 6951,
+      "content_hash": "de22b57e86fed3c1262a6fe164512689e655bcac89eac5a16374d69cbca5dc59"
+    },
+    "metrics__t07_exits_dept_month.parquet": {
+      "object": "metrics.t07_exits_dept_month",
+      "rows": 646,
+      "bytes": 13188,
+      "content_hash": "709867922010df68f3a9a47cfefe772f979952dcfecc348e1ef95f94aef367e7"
+    },
+    "metrics__t07_risk_by_group.parquet": {
+      "object": "metrics.t07_risk_by_group",
+      "rows": 22,
+      "bytes": 9137,
+      "content_hash": "78073439b006b8720a3894d8a92d0ec5ef573b2f8d3fceabefa901942747a02b"
+    },
+    "metrics__t07_risk_company.parquet": {
+      "object": "metrics.t07_risk_company",
+      "rows": 1,
+      "bytes": 7121,
+      "content_hash": "459d513fa31d3322e3742fefb646c13edd23e782292fa45b7d95579481c5cf5f"
+    },
+    "metrics__t07_risk_reason_themes.parquet": {
+      "object": "metrics.t07_risk_reason_themes",
+      "rows": 5,
+      "bytes": 4996,
+      "content_hash": "6fe1e888618c6a85062c19641368202fca643777d50d8b69fa08b4f7e33deff8"
+    },
+    "metrics__t07_tenure_at_exit_dept_12m.parquet": {
+      "object": "metrics.t07_tenure_at_exit_dept_12m",
+      "rows": 275,
+      "bytes": 9387,
+      "content_hash": "1f872edb579b479d2ef40873ce50e00246e84f3f243fc490998bc5a40cddc607"
+    },
+    "metrics__t08_team_sprint.parquet": {
+      "object": "metrics.t08_team_sprint",
+      "rows": 608,
+      "bytes": 46718,
+      "content_hash": "97817ce622d40365de4d013dbe4cff24236a904bb7f2ae5eb757bd8885c50ffb"
+    },
+    "metrics__t09_payroll_company_month.parquet": {
+      "object": "metrics.t09_payroll_company_month",
+      "rows": 18,
+      "bytes": 8856,
+      "content_hash": "d3bfe623064b4173c10f2ff8e24deaac4ebdfc7c3621cba50cd54a0d558e0e89"
+    },
+    "metrics__t09_payroll_dept_month.parquet": {
+      "object": "metrics.t09_payroll_dept_month",
+      "rows": 180,
+      "bytes": 21434,
+      "content_hash": "c0bef5cbd4be3fc3c7bd4fa343c6b7ecbb1729997455c3ad553f95e5de3b3a77"
+    },
+    "metrics__t09_payroll_level_month.parquet": {
+      "object": "metrics.t09_payroll_level_month",
+      "rows": 108,
+      "bytes": 7235,
+      "content_hash": "a851bdb6eca61954cd526f3cb0458e11ee1bf33e181787be87454ca2c0c24f65"
+    },
+    "metrics__t10_budget_vs_actual.parquet": {
+      "object": "metrics.t10_budget_vs_actual",
+      "rows": 180,
+      "bytes": 14111,
+      "content_hash": "8e7dd7e87bda76e9c90e2af108ca71beba068ceea80653ac5edb71e71cc882c0"
+    },
+    "metrics__t10_budget_vs_actual_company.parquet": {
+      "object": "metrics.t10_budget_vs_actual_company",
+      "rows": 18,
+      "bytes": 4718,
+      "content_hash": "ac04dd08094276792bfee37cd6aa13644f34ec6cac797e8f2577761805478bbe"
+    },
+    "metrics__t10_kpi_status.parquet": {
+      "object": "metrics.t10_kpi_status",
+      "rows": 720,
+      "bytes": 12331,
+      "content_hash": "6b1121a509665a70d8991a9006083779567055e2da8f0fa2c762ad28d8259131"
+    },
+    "metrics__t10_status_rules.parquet": {
+      "object": "metrics.t10_status_rules",
+      "rows": 5,
+      "bytes": 5054,
+      "content_hash": "81d63718883068b4fc8d08fcec4901ba81cc2a0126aa3cb4db8b9250f8a3ce58"
+    },
+    "metrics__t11_account_groups.parquet": {
+      "object": "metrics.t11_account_groups",
+      "rows": 4,
+      "bytes": 2924,
+      "content_hash": "4b390ebe1da63381a512c70bf76747e89d043dac81af03f5c1754ef75b40fbee"
+    },
+    "metrics__t11_checks.parquet": {
+      "object": "metrics.t11_checks",
+      "rows": 6,
+      "bytes": 4426,
+      "content_hash": "33d4f5a2bb1d2c2249af92e363c22d7c47b07f4e2d03ec3405dba2177bb816ff"
+    },
+    "metrics__t11_pnl_month.parquet": {
+      "object": "metrics.t11_pnl_month",
+      "rows": 18,
+      "bytes": 8040,
+      "content_hash": "a609f7b33463ccc423255d47834642d791812e7417f2b50776d00f7a45f2a200"
+    },
+    "metrics__t11_pnl_statement.parquet": {
+      "object": "metrics.t11_pnl_statement",
+      "rows": 407,
+      "bytes": 8081,
+      "content_hash": "11157bd5d1859a7f2a845e674e9a931cbd73410923e984cadd8344b4bffe2a39"
+    },
+    "metrics__t11_vendor_month.parquet": {
+      "object": "metrics.t11_vendor_month",
+      "rows": 355,
+      "bytes": 9690,
+      "content_hash": "bc75b2a9b7a31ff2f71cdbf56f5dc86d196e256d033c50e2db04c3d78b6ca0a4"
+    },
+    "metrics__t12_ageing_buckets.parquet": {
+      "object": "metrics.t12_ageing_buckets",
+      "rows": 4,
+      "bytes": 4101,
+      "content_hash": "722484d3ad91dc4493b6e2e7c61d85549c4c55d6c5bcb6d2d6112095d2911741"
+    },
+    "metrics__t12_cash_month.parquet": {
+      "object": "metrics.t12_cash_month",
+      "rows": 18,
+      "bytes": 9400,
+      "content_hash": "d0b0f88a53647152b599f7b8b5d0159bfe61e75178b41fb04b923dbcd29439d9"
+    },
+    "metrics__t12_checks.parquet": {
+      "object": "metrics.t12_checks",
+      "rows": 5,
+      "bytes": 4363,
+      "content_hash": "9309b3f43e9a6b35157013906262b5c1235893f925248f1faef1ec77f010c998"
+    },
+    "metrics__t12_client_days_to_pay.parquet": {
+      "object": "metrics.t12_client_days_to_pay",
+      "rows": 28,
+      "bytes": 6962,
+      "content_hash": "cf7c1b60d9e09316e2e8044ebb356f561ed99fa1f07cdf37b3ca7fceb8290314"
+    },
+    "metrics__t12_collection_priority.parquet": {
+      "object": "metrics.t12_collection_priority",
+      "rows": 9,
+      "bytes": 6647,
+      "content_hash": "15780e22a341948a23ac9c8f366ba8f03b28044dc7a9fa6cadb3e64b52650d53"
+    },
+    "metrics__t13_dept_month.parquet": {
+      "object": "metrics.t13_dept_month",
+      "rows": 180,
+      "bytes": 25486,
+      "content_hash": "1b0d639a2b3a3991c05b3b1f84c8a29794f8a066ecab070f9d4a27e30b3ab036"
+    },
+    "metrics__t14_anomaly_by_reason.parquet": {
+      "object": "metrics.t14_anomaly_by_reason",
+      "rows": 10,
+      "bytes": 4570,
+      "content_hash": "9c71963a12911bb4aea51de5d9654ec9732aa72619ba69031ccafb0590c68d55"
+    },
+    "metrics__t14_backtest_summary.parquet": {
+      "object": "metrics.t14_backtest_summary",
+      "rows": 2,
+      "bytes": 3646,
+      "content_hash": "f97f2fd28f3d3097f7618ca3d08490c269718a7e71833454efb2f22484b40f80"
+    },
+    "metrics__t14_forecast_error.parquet": {
+      "object": "metrics.t14_forecast_error",
+      "rows": 6,
+      "bytes": 4776,
+      "content_hash": "ded005be92e204cda3b03b42aa012df3ca17d62f7bc0fe5380490fd21d225276"
+    },
+    "metrics__t14_forecast_vs_actual.parquet": {
+      "object": "metrics.t14_forecast_vs_actual",
+      "rows": 48,
+      "bytes": 4760,
+      "content_hash": "868555d3a872afe173ca805f245cf7cc56ad40457145125f5429be42b923a299"
+    },
+    "metrics__t14_method_backtest.parquet": {
+      "object": "metrics.t14_method_backtest",
+      "rows": 18,
+      "bytes": 6617,
+      "content_hash": "4312aa44bf0d174c685c6d2796da8524769784fc840846fcd9e336d33b61e5d4"
+    },
+    "metrics__t15_company_targets.parquet": {
+      "object": "metrics.t15_company_targets",
+      "rows": 18,
+      "bytes": 4016,
+      "content_hash": "895e733736d3a885a7a6312744902e932261784312b2aeab8a1ad619019d3913"
+    },
+    "metrics__t15_scorecard.parquet": {
+      "object": "metrics.t15_scorecard",
+      "rows": 142,
+      "bytes": 10637,
+      "content_hash": "4242709584da5db927dce2f55079f73f96cbaa6e60985c57562504f44cf58f6f"
+    },
+    "metrics__t15_task_completion_company.parquet": {
+      "object": "metrics.t15_task_completion_company",
+      "rows": 18,
+      "bytes": 3595,
+      "content_hash": "20541a9b729f560c3d277322a8a2eb3dec1b1333b5fb02ba2fadf6e9a5082a28"
+    },
+    "metrics__t16_feed_freshness.parquet": {
+      "object": "metrics.t16_feed_freshness",
+      "rows": 6,
+      "bytes": 3600,
+      "content_hash": "20a3da6ef9e38f6226462c4c3a88d06830b88e763b6592a100de659a21b6a77f"
+    },
+    "metrics__t16_report_stamp.parquet": {
+      "object": "metrics.t16_report_stamp",
+      "rows": 1,
+      "bytes": 6893,
+      "content_hash": "f6f1163c045ee39b5a825dee9ae7e71acf7a358aa3e7c1d245972d748eb12fe5"
+    }
+  }
+}
