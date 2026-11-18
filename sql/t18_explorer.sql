@@ -163,7 +163,7 @@ SELECT v.month, v.level, v.department_id, v.team_key, m.metric_id, m.min_group_s
             WHEN 'M05' THEN CASE WHEN v.months_12m = 12 THEN ROUND(100.0 * v.exits_12m / NULLIF(v.avg_headcount_12m, 0), 2) END
             WHEN 'M13' THEN ROUND(100.0 * (v.present_days + 0.5 * v.half_days_unpaid) / NULLIF(v.scheduled_days, 0), 2)
             WHEN 'M09' THEN ROUND(v.employer_cost, 2)
-            WHEN 'M10' THEN ROUND(v.employer_cost / NULLIF(v.employees_paid, 0), 2)
+            WHEN 'M10' THEN ROUND(ROUND(v.employer_cost, 2) / NULLIF(v.employees_paid, 0), 2)
             WHEN 'M11' THEN ROUND(100.0 * v.overtime_pay / NULLIF(v.employer_cost, 0), 2)
             WHEN 'M22' THEN ROUND(100.0 * v.done_tasks / NULLIF(v.planned_tasks, 0), 2)
             WHEN 'M23' THEN ROUND(100.0 * v.on_time_tasks / NULLIF(v.done_tasks, 0), 2)

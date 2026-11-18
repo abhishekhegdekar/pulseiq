@@ -55,7 +55,7 @@ SELECT x.month, x.department_id, d.department_name, x.headcount_start, x.headcou
        CASE WHEN x.headcount_start >= a.min_group_size
             THEN ROUND(100.0 * x.exits / NULLIF(x.headcount_start, 0), 2) END AS attrition_rate_pct,
        x.employees_paid, ROUND(x.employer_cost, 2) AS employer_cost, ROUND(x.overtime_pay, 2) AS overtime_cost,
-       ROUND(x.employer_cost / NULLIF(x.employees_paid, 0), 2) AS cost_per_head,
+       ROUND(ROUND(x.employer_cost, 2) / NULLIF(x.employees_paid, 0), 2) AS cost_per_head,
        ROUND(100.0 * x.overtime_pay / NULLIF(x.employer_cost, 0), 2) AS overtime_share_pct,
        x.overtime_hours, COALESCE(x.leave_days, 0) AS leave_days,
        ROUND(COALESCE(x.leave_days, 0) * 1.0 / NULLIF(x.headcount_end, 0), 2) AS leave_days_per_head,
