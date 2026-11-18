@@ -54,7 +54,7 @@ Nothing else was needed beyond the README: no extra installs, no manual file cop
 | Run | Result | Notes |
 |---|---|---|
 | [#1 on PR #15](https://github.com/abhishekhegdekar/pulseiq/actions/runs/44279108547) | all 8 steps green, 1 min 38 s (install 18 s, warehouse 4 s, tests 12 s, 18 packs + new-department test 40 s) | 1 notice: `ubuntu-latest` is moving to Ubuntu 26. That is an unpinned version, so both workflows were pinned to `ubuntu-24.04`. |
-| _paste the run after the pin_ | | no notice expected |
+| [Run 3, after the pin and the width fix](https://github.com/abhishekhegdekar/pulseiq/actions/runs/44282729504) | all 8 steps green, 1 min 54 s | no notice |
 
 The scheduled pack (`monthly_report.yml`) runs on the same kind of machine; its artifact is `pulseiq-monthly-pack`.
 
