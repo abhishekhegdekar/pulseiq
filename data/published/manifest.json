@@ -1,9 +1,9 @@
 {
-  "published_at_utc": "2026-11-18T11:55:25Z",
+  "published_at_utc": "2026-11-18T11:57:03Z",
   "data_cutoff": "2026-09-30",
-  "source_load_run_id": "RUN-20261118-115516-482b",
-  "source_loaded_at_utc": "2026-11-18 11:55:18.828271",
-  "total_bytes": 675882,
+  "source_load_run_id": "RUN-20261118-115655-6624",
+  "source_loaded_at_utc": "2026-11-18 11:56:57.062316",
+  "total_bytes": 678068,
   "complement_departments": [
     "Legal & Compliance"
   ],
@@ -267,8 +267,8 @@
     "metrics__metric_catalog.parquet": {
       "object": "metrics.metric_catalog",
       "rows": 28,
-      "bytes": 10665,
-      "content_hash": "72912ffdca11fa1eb1cc57960c7e0cb5d74555ee8e7e694a3bbb84b463e9076e"
+      "bytes": 12851,
+      "content_hash": "423782b2cdd01c9c1f5dd53a052ef0428e3a3c295197ac7d0ac5f1c306bab3ba"
     },
     "metrics__metric_min_group.parquet": {
       "object": "metrics.metric_min_group",
