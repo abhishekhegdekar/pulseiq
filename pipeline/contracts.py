@@ -19,6 +19,13 @@ whole batch", "one payroll row per employee per run") cannot be decided row by r
 business rules checked by the data-quality gatekeeper (pipeline/dq_checks.py).
 """
 
+# Department codes (Task 16 change). Before: a fixed list D00..D10 in 11 places, so a NEW department's rows were
+# quarantined and its payroll silently left out of every total (proved by tests/test_new_department.py).
+# Now the contract checks the FORMAT only. Whether the code really exists in dim_department is checked by the
+# warehouse orphan check (pipeline/warehouse.py, RELATIONSHIPS), so a typo such as D99 is still caught, loudly.
+DEPARTMENT_ID = '^D\\d{2}$'
+DEPARTMENT_ID_OR_ALL = '^(D\\d{2}|ALL)$'      # kpi_targets also has company-wide rows
+
 CONTRACTS = {
     'dim_date': {
         'date': {'type': 'DATE', 'nullable': False},
@@ -50,7 +57,7 @@ CONTRACTS = {
         'exit_date': {'type': 'DATE', 'nullable': True},
         'employment_status': {'type': 'TEXT', 'nullable': False, 'allowed': ['Active', 'Resigned', 'Terminated', 'Contract Ended']},
         'employment_type': {'type': 'TEXT', 'nullable': False, 'allowed': ['Permanent', 'Fixed-Term Contract']},
-        'department_id': {'type': 'TEXT', 'nullable': False, 'allowed': ['D00', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10']},
+        'department_id': {'type': 'TEXT', 'nullable': False, 'regex': DEPARTMENT_ID},
         'role_id': {'type': 'TEXT', 'nullable': False},
         'role_title': {'type': 'TEXT', 'nullable': False},
         'job_level': {'type': 'INTEGER', 'nullable': False, 'min': 1, 'max': 7},
@@ -64,7 +71,7 @@ CONTRACTS = {
         'change_reason': {'type': 'TEXT', 'nullable': False},
     },
     'dim_department': {
-        'department_id': {'type': 'TEXT', 'nullable': False, 'unique': True, 'allowed': ['D00', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10']},
+        'department_id': {'type': 'TEXT', 'nullable': False, 'unique': True, 'regex': DEPARTMENT_ID},
         'department_name': {'type': 'TEXT', 'nullable': False},
         'cost_center': {'type': 'TEXT', 'nullable': False},
         'description': {'type': 'TEXT', 'nullable': False},
@@ -72,7 +79,7 @@ CONTRACTS = {
     },
     'dim_role': {
         'role_id': {'type': 'TEXT', 'nullable': False, 'unique': True},
-        'department_id': {'type': 'TEXT', 'nullable': False, 'allowed': ['D00', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10']},
+        'department_id': {'type': 'TEXT', 'nullable': False, 'regex': DEPARTMENT_ID},
         'role_title': {'type': 'TEXT', 'nullable': False},
         'level': {'type': 'INTEGER', 'nullable': False, 'min': 1, 'max': 7},
         'grade': {'type': 'TEXT', 'nullable': False},
@@ -136,7 +143,7 @@ CONTRACTS = {
     'dim_team': {
         'team_id': {'type': 'TEXT', 'nullable': False, 'unique': True},
         'team_name': {'type': 'TEXT', 'nullable': False},
-        'department_id': {'type': 'TEXT', 'nullable': False, 'allowed': ['D00', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10']},
+        'department_id': {'type': 'TEXT', 'nullable': False, 'regex': DEPARTMENT_ID},
         'team_lead_employee_id': {'type': 'TEXT', 'nullable': True},
         'active_members': {'type': 'INTEGER', 'nullable': False},
         'planning_cadence': {'type': 'TEXT', 'nullable': False},
@@ -157,7 +164,7 @@ CONTRACTS = {
         'date_key': {'type': 'INTEGER', 'nullable': False},
         'employee_key': {'type': 'INTEGER', 'nullable': False},
         'period_end_date': {'type': 'DATE', 'nullable': False},
-        'department_id': {'type': 'TEXT', 'nullable': False, 'allowed': ['D00', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10']},
+        'department_id': {'type': 'TEXT', 'nullable': False, 'regex': DEPARTMENT_ID},
         'role_id': {'type': 'TEXT', 'nullable': False},
         'payable_days': {'type': 'DECIMAL', 'nullable': False, 'min': 0, 'max': 31},
         'lop_days': {'type': 'DECIMAL', 'nullable': False, 'min': 0, 'max': 31},
@@ -190,7 +197,7 @@ CONTRACTS = {
         'employee_id': {'type': 'TEXT', 'nullable': False},
         'date_key': {'type': 'INTEGER', 'nullable': False},
         'employee_key': {'type': 'INTEGER', 'nullable': False},
-        'department_id': {'type': 'TEXT', 'nullable': False, 'allowed': ['D00', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10']},
+        'department_id': {'type': 'TEXT', 'nullable': False, 'regex': DEPARTMENT_ID},
         'scheduled_days': {'type': 'DECIMAL', 'nullable': False, 'min': 0, 'max': 31},
         'present_days': {'type': 'DECIMAL', 'nullable': False, 'min': 0, 'max': 31},
         'wfh_days': {'type': 'DECIMAL', 'nullable': False},
@@ -222,7 +229,7 @@ CONTRACTS = {
     'fact_headcount_monthly': {
         'date_key': {'type': 'INTEGER', 'nullable': False},
         'month_start_date': {'type': 'DATE', 'nullable': False},
-        'department_id': {'type': 'TEXT', 'nullable': False, 'allowed': ['D00', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10']},
+        'department_id': {'type': 'TEXT', 'nullable': False, 'regex': DEPARTMENT_ID},
         'headcount_start': {'type': 'INTEGER', 'nullable': False, 'min': 0},
         'hires': {'type': 'INTEGER', 'nullable': False, 'min': 0},
         'exits': {'type': 'INTEGER', 'nullable': False, 'min': 0},
@@ -339,7 +346,7 @@ CONTRACTS = {
         'prediction_id': {'type': 'TEXT', 'nullable': False, 'unique': True, 'regex': '^AR-\\d{4}$'},
         'employee_id': {'type': 'TEXT', 'nullable': False},
         'as_of_date_key': {'type': 'INTEGER', 'nullable': False},
-        'department_id': {'type': 'TEXT', 'nullable': False, 'allowed': ['D00', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10']},
+        'department_id': {'type': 'TEXT', 'nullable': False, 'regex': DEPARTMENT_ID},
         'as_of_date': {'type': 'DATE', 'nullable': False},
         'risk_score_12m': {'type': 'DECIMAL', 'nullable': False, 'min': 0, 'max': 1},
         'risk_band': {'type': 'TEXT', 'nullable': False, 'allowed': ['Low', 'Medium', 'High']},
@@ -353,7 +360,7 @@ CONTRACTS = {
     'fact_forecast': {
         'forecast_id': {'type': 'TEXT', 'nullable': False, 'unique': True, 'regex': '^FC-\\d{4}$'},
         'metric': {'type': 'TEXT', 'nullable': False, 'allowed': ['headcount_end', 'attrition_rate_monthly_pct']},
-        'department_id': {'type': 'TEXT', 'nullable': False, 'allowed': ['D00', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10', 'ALL']},
+        'department_id': {'type': 'TEXT', 'nullable': False, 'regex': DEPARTMENT_ID_OR_ALL},
         'forecast_month': {'type': 'DATE', 'nullable': False},
         'forecast_value': {'type': 'DECIMAL', 'nullable': False, 'min': 0},
         'lower_80': {'type': 'DECIMAL', 'nullable': False},
@@ -364,13 +371,13 @@ CONTRACTS = {
         'forecast_month_key': {'type': 'INTEGER', 'nullable': False},
     },
     'budget_payroll_dept_month': {
-        'department_id': {'type': 'TEXT', 'nullable': False, 'allowed': ['D00', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10']},
+        'department_id': {'type': 'TEXT', 'nullable': False, 'regex': DEPARTMENT_ID},
         'month': {'type': 'DATE', 'nullable': False},
         'budget_payroll_cost': {'type': 'DECIMAL', 'nullable': False, 'min': 0},
     },
     'kpi_targets': {
         'month': {'type': 'DATE', 'nullable': False},
-        'department_id': {'type': 'TEXT', 'nullable': False, 'allowed': ['D00', 'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10']},
+        'department_id': {'type': 'TEXT', 'nullable': False, 'regex': DEPARTMENT_ID},
         'attendance_rate_target': {'type': 'DECIMAL', 'nullable': False},
         'overtime_share_target_pct': {'type': 'DECIMAL', 'nullable': False},
         'attrition_monthly_target_pct': {'type': 'DECIMAL', 'nullable': False},

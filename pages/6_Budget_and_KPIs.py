@@ -75,7 +75,8 @@ dv = query("""SELECT department_name, SUM(budget) AS budget, SUM(actual) AS actu
                      MAX(variance_pct) AS worst_month_pct
               FROM metrics.t10_budget_vs_actual WHERE month BETWEEN ? AND ? GROUP BY 1""", (start, end))
 dv["variance_pct"] = 100 * dv.variance / dv.budget
-dv["status"] = [("Green" if a <= b else "Amber" if a <= b * 1.02 else "Red") for a, b in zip(dv.actual, dv.budget)]
+dv["status"] = [("No budget" if pd.isna(b) else "Green" if a <= b else "Amber" if a <= b * 1.02 else "Red")
+                for a, b in zip(dv.actual, dv.budget)]
 dv = dv.sort_values("variance", ascending=False).reset_index(drop=True)
 dv.index = dv.index + 1
 top2 = dv.head(2)
@@ -86,8 +87,8 @@ show = show.rename(columns={"department_name": "Department", "budget": "Budget",
                             "worst_month_pct": "Worst month %"})[
     ["Department", "Budget", "Actual", "Variance (+ = over)", "Variance %", "Status", "Months over", "Worst month %"]]
 st.dataframe(show.style.format({"Budget": "₹{:,.0f}", "Actual": "₹{:,.0f}",
-                                "Variance (+ = over)": lambda v: f"{'+' if v > 0 else '−'}₹{abs(v):,.0f}",
-                                "Variance %": "{:+.2f}%", "Worst month %": "{:+.1f}%"}),
+                                "Variance (+ = over)": lambda v: "–" if pd.isna(v) else f"{'+' if v > 0 else '−'}₹{abs(v):,.0f}",
+                                "Variance %": "{:+.2f}%", "Worst month %": "{:+.1f}%"}, na_rep="–"),
              use_container_width=True, height=36 * (len(show) + 1) + 3)
 st.caption("Ranked by variance in rupees (the money at stake); variance % is beside it so a small department's swing "
            "is visible too. Executive Office (1 person) is hidden: its budget line would show one person's pay; it is "
@@ -95,7 +96,8 @@ st.caption("Ranked by variance in rupees (the money at stake); variance % is bes
 
 grid = query("""SELECT month, department_name, status, variance_pct FROM metrics.t10_budget_vs_actual
                 WHERE month BETWEEN ? AND ?""", (start, end))
-grid["cell"] = grid.status.map(lambda s: STATUS[s][1]) + " " + grid.variance_pct.map(lambda v: f"{v:+.1f}%")
+grid["cell"] = grid.status.map(lambda s: STATUS.get(s, STATUS["No target"])[1]) + " " + \
+    grid.variance_pct.map(lambda v: "no budget" if pd.isna(v) else f"{v:+.1f}%")
 gp = grid.pivot(index="department_name", columns="month", values="cell")
 gp.columns = [c.strftime("%b %y") for c in gp.columns]
 with st.expander("Status by department and month"):
