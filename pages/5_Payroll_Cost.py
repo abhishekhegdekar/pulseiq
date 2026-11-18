@@ -67,7 +67,7 @@ fig = go.Figure([
 ])
 fig.update_layout(**{**LAYOUT, "barmode": "stack", "bargap": 0.3, "showlegend": True,
                      "legend": dict(orientation="h", y=1.1, x=0, traceorder="normal")})
-st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 var_share = 100 * t.variable_pay / t.gross_pay
 st.markdown(f"**Insight:** variable pay is {var_share:.1f}% of gross pay but arrives in bursts (April annual bonus, "
             "quarter-end incentives), which is why cost jumps in April and at every quarter end. The fixed part "
@@ -89,7 +89,7 @@ with left:
                    hovertemplate="%{x|%b %Y}: ₹%{y:,.0f} excl. variable<extra></extra>"),
     ])
     fig.update_layout(**{**LAYOUT, "showlegend": True, "legend": dict(orientation="h", y=1.12, x=0)})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.markdown("**Insight:** the grey line jumps with every bonus month; the blue line (bonus taken out) shows the "
                 "underlying trend. Part-month joiners pull the average down (M10 caveat).")
 
@@ -108,7 +108,7 @@ with right:
                            customdata=d.cpe, hovertemplate="%{y}: ₹%{x:,.0f}<br>₹%{customdata:,.0f} per employee per month"
                                                            "<extra></extra>"))
     fig.update_layout(**{**LAYOUT, "height": max(260, 32 * len(d)), "margin": dict(l=8, r=70, t=8, b=8)})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     hi = d.loc[d.cpe.idxmax()]
     st.markdown(f"**Insight:** most expensive per head: **{hi.department_name}** at {fmt_inr(hi.cpe)} per employee "
                 "per month (hover for every department).")
@@ -127,7 +127,7 @@ with c1:
         increasing=dict(marker=dict(color=ORANGE)), decreasing=dict(marker=dict(color=GREY)),
         totals=dict(marker=dict(color=BLUE)), connector=dict(line=dict(color="#c3c2b7", width=1))))
     fig.update_layout(**{**LAYOUT, "height": 340})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 with c2:
     st.markdown(f"""
 * **Gross pay** {fmt_inr(t.gross_pay)}: what people earn (fixed, overtime, variable).
@@ -141,7 +141,7 @@ lv = query("""SELECT job_level, SUM(employer_cost) / SUM(employees_paid) AS cpe,
               FROM metrics.t09_payroll_level_month WHERE month BETWEEN ? AND ? GROUP BY 1 ORDER BY 1""", (start, end))
 with st.expander("Cost per employee by job level (whole company, levels with 5+ people)"):
     st.dataframe(lv.rename(columns={"job_level": "Level", "cpe": "Cost per employee / month", "people": "People (max month)"})
-                 .style.format({"Cost per employee / month": "₹{:,.0f}"}), hide_index=True, use_container_width=True)
+                 .style.format({"Cost per employee / month": "₹{:,.0f}"}), hide_index=True, width="stretch")
 
 # ================================================================== RECONCILIATION
 st.divider()
@@ -173,7 +173,7 @@ show = rec.assign(**{
     "Employer cost diff", "Payroll", "Ledger salary diff", "Ledger"]]
 st.dataframe(show.style.format({c: "₹{:,.2f}" for c in show.columns if c not in ("Month", "Employees (key / ours)",
                                                                                   "Payroll", "Ledger")}),
-             hide_index=True, use_container_width=True, height=36 * (len(show) + 1) + 3)
+             hide_index=True, width="stretch", height=36 * (len(show) + 1) + 3)
 st.markdown(f"""
 **Result:** after excluding 4 rows, all {len(rec)} months reconcile with the answer key to the paisa on employees paid,
 gross pay, net pay and employer cost. Before the exclusions {before} months were overstated.
@@ -189,10 +189,10 @@ st.dataframe(eff.rename(columns={"check_id": "Check", "reason": "Reason", "rows_
                                  "gross_removed": "Gross removed", "net_removed": "Net removed",
                                  "employer_cost_removed": "Employer cost removed"})
              .style.format({"Gross removed": "₹{:,.2f}", "Net removed": "₹{:,.2f}", "Employer cost removed": "₹{:,.2f}"}),
-             hide_index=True, use_container_width=True)
+             hide_index=True, width="stretch")
 st.dataframe(exc.rename(columns={"payroll_item_id": "Row id", "check_id": "Check", "month": "Month",
                                  "department_name": "Department", "run_id": "Payroll run"}),
-             hide_index=True, use_container_width=True)
+             hide_index=True, width="stretch")
 st.markdown("""
 * **Duplicates (DQ-C03):** the same employee appears twice in one payroll run with a new row id. We keep the first
   row (lowest id) and exclude the copy: a person is paid once per run.

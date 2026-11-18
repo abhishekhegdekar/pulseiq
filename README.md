@@ -31,15 +31,82 @@ automatic quality checks, defines every company metric once, and shows it on a S
 | 14 AI signals | AI signals | Anomalies ranked by money at risk, forecast with 80% band, every chart labelled AI-generated; no forecast month has an actual yet, so a labelled backtest of the same method measures error | Backtest reproduces all 6 feed forecasts |
 | 15 Executive scorecard | Executive scorecard | 8 KPIs with value, target, trend and status, month selector, links, prints on one A4 sheet | Every value traced to a metric view; no colour without an official target |
 
-## Tech stack
-Python 3.11+ · DuckDB · pandas · Streamlit · Plotly · Git/GitHub
+## Phase 4 status (release `v1.0.0-rc1`)
+| Task | What it does | Proof |
+|---|---|---|
+| 16 Report builder & release candidate | `build_report.py` makes a 5-section PDF + Excel pack for any month with one command, stamped with period, trend window and data cut-off; scheduled monthly on GitHub Actions; every library pinned; a new department is handled (found and fixed 2 silent-drop bugs) | `python -m tests.test_new_department` (5/5), [docs/clean_machine_test.md](docs/clean_machine_test.md), [docs/release_notes_v1.0.0-rc1.md](docs/release_notes_v1.0.0-rc1.md) |
 
-## Run it locally
-1. `python3 -m venv .venv && source .venv/bin/activate`
-2. `pip install -r 05_Starter/requirements.txt`
-3. `python run_pipeline.py` (ETL → warehouse → metrics → quality checks → payroll, finance and department reconciliation).
-   Steps 5 to 7 need the kit's `04_Validation_Vault/` folder in the repository folder; it is in `.gitignore` and never committed.
-4. `streamlit run app.py` and open http://localhost:8501
+## Tech stack
+Python 3.12 · DuckDB · pandas · Streamlit · Plotly · matplotlib + ReportLab (PDF) · openpyxl (Excel) · GitHub Actions
+
+## Set up and run it (about 5 minutes)
+You need **Python 3.12** and **Git**. Other versions: the code runs on 3.11 to 3.15, but every library version in
+`requirements.txt` is only guaranteed to have a ready-made install for 3.12 on Windows, macOS and Linux (see Troubleshooting).
+
+```bash
+# 1. Get the code (the data files come with it)
+git clone https://github.com/abhishekhegdekar/pulseiq.git
+cd pulseiq
+
+# 2. A private Python environment for this project
+python3.12 -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+python --version                     # should say Python 3.12.x
+
+# 3. The exact library versions
+pip install -r requirements.txt
+
+# 4. Build the warehouse from the CSV files (about 10 seconds)
+python run_pipeline.py               # ends with: PIPELINE FINISHED
+
+# 5. Check it
+python -m tests.test_phase3          # ends with: 23 of 23 Phase 3 checks passed.
+
+# 6. Open the dashboard
+streamlit run app.py                 # then open http://localhost:8501
+
+# 7. Make the monthly report pack (in a second terminal, with the venv active)
+python build_report.py               # files appear in reports/
+```
+
+`run_pipeline.py` steps 5 to 7 compare with the course answer keys in `04_Validation_Vault/`. That folder is never
+committed, so on a fresh copy those steps print "not found" and are skipped. This is expected, not an error.
+
+## Monthly report pack (Task 16)
+```bash
+python build_report.py                    # latest complete month (the data cut-off month)
+python build_report.py --month 2026-03    # any month that has data
+python build_report.py --list             # which months can be built
+python build_report.py --format pdf       # only the PDF (or: xlsx)
+```
+Output: `reports/PulseIQ_Monthly_Pack_YYYY-MM.pdf` and `.xlsx` (the folder is not committed).
+
+| # | Section | Chart / table | Metric views |
+|---|---|---|---|
+| 1 | Company scorecard | 8 KPIs: value, target, status word, last month, trend, source | `t15_scorecard` |
+| 2 | Headcount and attrition | 12-month headcount line with hires and exits; department table | `m01_headcount_company`, `m02_m03_hires_exits_company`, `m05_attrition_rate_rolling_12m_company`, `t13_dept_month` |
+| 3 | Payroll cost vs budget | Variance % by department; budget table | `t10_budget_vs_actual`, `t10_budget_vs_actual_company` |
+| 4 | Profit and loss | Revenue, expense and net profit for 12 months; P&L table | `t11_pnl_month` |
+| 5 | Cash and receivables | Net cash, bank balance and DSO; cash table | `t12_cash_month`, `m20_dso` |
+
+**Stamp on every pack:** report period, trend window, data cut-off, when the data was loaded, data-quality result,
+generation time and release version. The cut-off is not typed by hand: `metrics.t16_report_stamp` takes the last
+day for which every monthly feed (payroll, headcount, attendance, closed ledger periods) has data.
+
+**Schedule:** `.github/workflows/monthly_report.yml` runs at 09:00 India time on the 3rd of every month on a fresh
+GitHub machine, builds the warehouse and the pack, and keeps it as a download (Actions → run → Artifacts, 90 days).
+It can also be started by hand with any month. `.github/workflows/tests.yml` runs every test on each pull request.
+
+**Safety:** the pack reads only `metrics.*` and `dq.*`, opens the database read-only, keeps small groups hidden,
+and refuses to build if a BLOCK-level quality check failed or the month is after the cut-off.
+
+## Troubleshooting
+| Message | Fix |
+|---|---|
+| `No matching distribution found for duckdb==1.5.6` | Your Python is too new or too old for the pinned build. Use Python 3.12 (`python3.12 -m venv .venv`). |
+| `Could not set lock on file ... pulseiq.duckdb` | The dashboard is open. Stop Streamlit (Ctrl+C), run the pipeline, start it again. |
+| `No database yet` / `No database at ...` | Run `python run_pipeline.py` first. |
+| `... is after the data cut-off` | That month has no complete data yet; `python build_report.py --list` shows the months you can build. |
 
 ## Architecture
 ```
@@ -63,8 +130,11 @@ app.py + pages/  (Streamlit reads ONLY metrics.* and dq.*)
 |---|---|
 | `pipeline/` | contracts, ETL, warehouse, quality checks, metric builder |
 | `sql/metric_views.sql` | every metric definition |
-| `sql/tNN_*.sql` | Phase 2 and 3 task views (t06 attendance ... t15 scorecard), built on the metric layer |
-| `tests/` | ETL tests, "testing the tests" for all 14 checks, 5 hand checks |
+| `sql/tNN_*.sql` | task views (t06 attendance ... t15 scorecard, t16 data cut-off and report stamp), built on the metric layer |
+| `tests/` | ETL tests, "testing the tests" for all 14 checks, hand checks, Phase 2/3 tests, new-department test |
+| `build_report.py`, `reports/` | Task 16 monthly pack builder; its output folder (not committed) |
+| `.github/workflows/` | scheduled monthly pack, tests on every pull request |
+| `requirements.txt`, `requirements-lock.txt` | pinned libraries; full lock of every sub-dependency |
 | `app.py`, `pages/`, `views/`, `dashboard/` | the web app |
 | `docs/` | ER diagram, contract notes, decisions (Phases 1 to 3), quality notes, hand checks, reconciliations, CEO questions |
 | `03_Data/`, `05_Starter/` | kit data and starter files (unchanged) |
@@ -78,6 +148,9 @@ app.py + pages/  (Streamlit reads ONLY metrics.* and dq.*)
   2 teams (24 numbers) and 3 budget department-months verified by hand from the raw CSVs; payroll reconciles
   18/18 months; DQ-C14 confirms no group under the minimum size in any view.
 * Phase 3: `python -m tests.test_phase3` reaches the numbers a second way, often straight from the raw CSV files (23/23).
+* Phase 4: the pack builds for all 18 months; `python -m tests.test_new_department` runs the whole pipeline and the pack
+  on data with a new department (5/5); the two fixes leave every existing view identical (compared row by row);
+  a fresh clone on Python 3.12 runs from this README alone ([docs/clean_machine_test.md](docs/clean_machine_test.md)).
 
 ## Limitations and next steps
 * Forecast accuracy (M28) waits for actuals after Sep 2026. Until then the AI signals page shows a backtest, labelled as my own calculation.
@@ -86,4 +159,5 @@ app.py + pages/  (Streamlit reads ONLY metrics.* and dq.*)
 * Role-based views (admin / HR / manager / executive from `05_Starter/demo_users.csv`) are not built yet; today
   every page shows only aggregates with small groups hidden.
 * The attrition model's scores are from one date, so predictions cannot yet be checked against who actually left.
-* Phase 4: packaging, release and self-service.
+* The home page still shows the cut-off as typed text; Task 17 switches it to `metrics.t16_report_stamp`.
+* Phase 4 next: going live (Task 17), self-service (18), API and lineage (19), board pack (20).

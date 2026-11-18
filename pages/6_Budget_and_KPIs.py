@@ -53,7 +53,7 @@ with left:
                    marker=dict(size=7), hovertemplate="%{x|%b %Y} actual: ₹%{y:,.0f}<extra></extra>"),
     ])
     fig.update_layout(**{**LAYOUT, "showlegend": True, "legend": dict(orientation="h", y=1.1, x=0)})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.markdown("**Insight:** the budget already expects the April bonus and quarter-end incentive months, so the "
                 "two lines move together; the gap between them is the variance on the right.")
 with right:
@@ -66,7 +66,7 @@ with right:
         hovertemplate="%{x|%b %Y}: %{y:+.2f}% (₹%{customdata[0]:+,.0f}) %{customdata[1]}<extra></extra>"))
     fig.add_hline(y=0, line=dict(color="#c3c2b7", width=1))
     fig.update_layout(**{**LAYOUT, "bargap": 0.3, "margin": dict(l=8, r=8, t=24, b=8)}, yaxis_ticksuffix="%")
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.markdown("**Insight:** bars above zero are overspend. Colour and icon follow the status rule above.")
 
 # ------------------------------------------------------------------ department ranking
@@ -75,7 +75,8 @@ dv = query("""SELECT department_name, SUM(budget) AS budget, SUM(actual) AS actu
                      MAX(variance_pct) AS worst_month_pct
               FROM metrics.t10_budget_vs_actual WHERE month BETWEEN ? AND ? GROUP BY 1""", (start, end))
 dv["variance_pct"] = 100 * dv.variance / dv.budget
-dv["status"] = [("Green" if a <= b else "Amber" if a <= b * 1.02 else "Red") for a, b in zip(dv.actual, dv.budget)]
+dv["status"] = [("No budget" if pd.isna(b) else "Green" if a <= b else "Amber" if a <= b * 1.02 else "Red")
+                for a, b in zip(dv.actual, dv.budget)]
 dv = dv.sort_values("variance", ascending=False).reset_index(drop=True)
 dv.index = dv.index + 1
 top2 = dv.head(2)
@@ -86,20 +87,21 @@ show = show.rename(columns={"department_name": "Department", "budget": "Budget",
                             "worst_month_pct": "Worst month %"})[
     ["Department", "Budget", "Actual", "Variance (+ = over)", "Variance %", "Status", "Months over", "Worst month %"]]
 st.dataframe(show.style.format({"Budget": "₹{:,.0f}", "Actual": "₹{:,.0f}",
-                                "Variance (+ = over)": lambda v: f"{'+' if v > 0 else '−'}₹{abs(v):,.0f}",
-                                "Variance %": "{:+.2f}%", "Worst month %": "{:+.1f}%"}),
-             use_container_width=True, height=36 * (len(show) + 1) + 3)
+                                "Variance (+ = over)": lambda v: "–" if pd.isna(v) else f"{'+' if v > 0 else '−'}₹{abs(v):,.0f}",
+                                "Variance %": "{:+.2f}%", "Worst month %": "{:+.1f}%"}, na_rep="–"),
+             width="stretch", height=36 * (len(show) + 1) + 3)
 st.caption("Ranked by variance in rupees (the money at stake); variance % is beside it so a small department's swing "
            "is visible too. Executive Office (1 person) is hidden: its budget line would show one person's pay; it is "
            "inside the company total.")
 
 grid = query("""SELECT month, department_name, status, variance_pct FROM metrics.t10_budget_vs_actual
                 WHERE month BETWEEN ? AND ?""", (start, end))
-grid["cell"] = grid.status.map(lambda s: STATUS[s][1]) + " " + grid.variance_pct.map(lambda v: f"{v:+.1f}%")
+grid["cell"] = grid.status.map(lambda s: STATUS.get(s, STATUS["No target"])[1]) + " " + \
+    grid.variance_pct.map(lambda v: "no budget" if pd.isna(v) else f"{v:+.1f}%")
 gp = grid.pivot(index="department_name", columns="month", values="cell")
 gp.columns = [c.strftime("%b %y") for c in gp.columns]
 with st.expander("Status by department and month"):
-    st.dataframe(gp, use_container_width=True)
+    st.dataframe(gp, width="stretch")
 
 # ------------------------------------------------------------------ recommendations for the top 2
 st.subheader("Recommendations for the two biggest overspenders")
@@ -134,7 +136,7 @@ st.divider()
 st.header("KPIs against targets")
 rules = query("SELECT kpi AS KPI, direction AS Direction, green AS \"🟢 Green\", amber AS \"🟠 Amber\", red AS \"🔴 Red\", "
               "target_source AS \"Target from\" FROM metrics.t10_status_rules ORDER BY sort_order")
-st.dataframe(rules, hide_index=True, use_container_width=True)
+st.dataframe(rules, hide_index=True, width="stretch")
 st.caption("Targets come from `kpi_targets` for each department and month. kpi_targets gives the target only, so the "
            "amber tolerance is our written rule. ⚪ = no target set (Legal & Compliance has no task board); "
            "hidden = the metric is suppressed for a small group.")
@@ -158,7 +160,7 @@ kp = ks.rename(columns={"department_name": "Department"}).pivot(index="Departmen
 reds = int((ks.status == "Red").sum())
 st.subheader(f"{fmt_month(kmonth)}: {int((ks.status == 'Green').sum())} green, {int((ks.status == 'Amber').sum())} amber, "
              f"{reds} red out of {int(ks.status.isin(['Green', 'Amber', 'Red']).sum())} KPI checks")
-st.dataframe(kp, use_container_width=True, height=36 * (len(kp) + 1) + 3)
+st.dataframe(kp, width="stretch", height=36 * (len(kp) + 1) + 3)
 
 allk = query("""SELECT kpi, status, COUNT(*) AS n FROM metrics.t10_kpi_status WHERE month BETWEEN ? AND ?
                 GROUP BY 1, 2""", (start, end))
@@ -177,7 +179,7 @@ fig.update_layout(**{**LAYOUT, "barmode": "stack", "height": 230, "showlegend": 
 worst_kpi = cnt.index[-1]
 st.subheader(f"Over the period, {worst_kpi.lower()} misses its target most often "
              f"({100 * cnt.loc[worst_kpi, 'Red'] / cnt.loc[worst_kpi, 'checked']:.0f}% of department-months red)")
-st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 st.markdown("**Insight:** monthly attrition is red often because one exit in a team of 20 is already 5%, five times "
             "the 1% target. Treat a single red month as noise and look at the 12-month rate on the Attrition page; "
             "attendance reds cluster in the leave-heavy months shown on the Attendance page.")

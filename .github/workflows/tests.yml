@@ -1,0 +1,44 @@
+# Runs the pipeline and every test on a clean Ubuntu machine for each pull request and each push to main.
+# If this is green, a stranger can follow the README and get the same result.
+
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04   # pinned: "latest" changes underneath us (moving to Ubuntu 26)
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pinned libraries
+        run: pip install -r requirements.txt
+      - name: Build the warehouse
+        run: python run_pipeline.py
+      - name: Phase 1 tests
+        run: |
+          python -m tests.test_etl
+          python -m tests.test_dq_checks
+          python -m tests.hand_checks
+      - name: Phase 2 and 3 tests
+        run: |
+          python -m tests.test_phase2
+          python -m tests.hand_checks_teams
+          python -m tests.hand_checks_budget
+          python -m tests.test_phase3
+      - name: Task 16 - report for every month, and a new department
+        run: |
+          python build_report.py --list
+          for m in $(python build_report.py --list | tail -1 | tr -d ' ' | tr ',' ' '); do python build_report.py --month "$m" --format pdf; done
+          python -m tests.test_new_department

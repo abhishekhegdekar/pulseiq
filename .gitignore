@@ -18,3 +18,6 @@ __MACOSX/
 .env
 .env.*
 !.env.example
+
+# Task 16: monthly report packs are build output, rebuilt by: python build_report.py
+reports/

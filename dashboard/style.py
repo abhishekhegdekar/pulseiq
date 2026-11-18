@@ -27,7 +27,7 @@ SEQUENTIAL_BLUE = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f
 
 # Status (traffic lights). Reserved for status only and ALWAYS shown with an icon + word, never colour alone.
 STATUS = {"Green": ("#0ca30c", "🟢"), "Amber": ("#fab219", "🟠"), "Red": ("#d03b3b", "🔴"),
-          "No target": ("#a3a29c", "⚪")}
+          "No target": ("#a3a29c", "⚪"), "No budget": ("#a3a29c", "⚪")}
 
 # Shading for context bands (holidays) on time charts
 BAND = "rgba(163,162,156,0.18)"
