@@ -56,6 +56,7 @@ with c3:
     st.page_link("pages/6_Budget_and_KPIs.py", label="Budget and KPI targets", icon="🎯")
     st.page_link("pages/9_Department_Impact.py", label="Department impact", icon="🏢")
     st.page_link("pages/10_AI_Signals.py", label="AI signals", icon="🤖")
+    st.page_link("pages/12_KPI_Explorer.py", label="KPI explorer (self-service)", icon="🔎")
 
 # ------------------------------------------------------------------ data quality
 st.subheader("Data quality of the latest load")
