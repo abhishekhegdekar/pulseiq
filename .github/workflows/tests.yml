@@ -46,3 +46,7 @@ jobs:
         run: |
           python -m pipeline.publish
           python -m tests.test_pages
+      - name: Task 18 - privacy attacks and roles
+        run: |
+          python -m tests.test_privacy
+          PULSEIQ_DATA_SOURCE=published python -m tests.test_explorer_roles

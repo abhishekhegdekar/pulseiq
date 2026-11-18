@@ -1,0 +1,5 @@
+username,department_id,team_id,note
+admin.demo,,,"Sees every level; individual salary rows are never in the published data"
+hr.demo,D07,,"HR business partner in Human Resources: salary detail (team level) only for own department"
+manager.demo,D03,T09,"Manager of ML Services (Data & AI): own team only"
+exec.demo,,,"Company level only"
