@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   build-pack:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # pinned: "latest" changes underneath us (moving to Ubuntu 26)
     timeout-minutes: 20
     steps:
       - name: Get the code and data
