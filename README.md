@@ -2,7 +2,15 @@
 
 Workforce analytics and BI cockpit for **Zenith Nova Technologies** (fictional client, part of Aura Workforce).
 PulseIQ loads people, payroll, finance and team data into a validated star-schema warehouse, guards it with
-automatic quality checks, defines every company metric once, and shows it on a Streamlit dashboard.
+automatic quality checks, defines every company metric once, and serves it on a live dashboard, an API and a board pack.
+
+| Live | Link |
+|---|---|
+| Dashboard (public) | `https://<fill-in>.streamlit.app` |
+| Metrics API (public, docs at `/docs`) | `https://<fill-in>.onrender.com` |
+| Latest release | [`v1.0.0`](RELEASE_NOTES.md) · board pack: [docs/board/PulseIQ_Board_Pack.pptx](docs/board/PulseIQ_Board_Pack.pptx) |
+
+Data: fictional training data. The live site and API serve aggregates only; groups under the minimum size are hidden.
 
 ## Phase 1 status (tag `phase-1`)
 | Task | What it does | Proof |
@@ -31,13 +39,14 @@ automatic quality checks, defines every company metric once, and shows it on a S
 | 14 AI signals | AI signals | Anomalies ranked by money at risk, forecast with 80% band, every chart labelled AI-generated; no forecast month has an actual yet, so a labelled backtest of the same method measures error | Backtest reproduces all 6 feed forecasts |
 | 15 Executive scorecard | Executive scorecard | 8 KPIs with value, target, trend and status, month selector, links, prints on one A4 sheet | Every value traced to a metric view; no colour without an official target |
 
-## Phase 4 status (release `v1.0.0-rc1`)
+## Phase 4 status (release `v1.0.0`, tag `phase-4`)
 | Task | What it does | Proof |
 |---|---|---|
 | 16 Report builder & release candidate | `build_report.py` makes a 5-section PDF + Excel pack for any month with one command, stamped with period, trend window and data cut-off; scheduled monthly on GitHub Actions; every library pinned; a new department is handled (found and fixed 2 silent-drop bugs) | `python -m tests.test_new_department` (5/5), [docs/clean_machine_test.md](docs/clean_machine_test.md), [docs/release_notes_v1.0.0-rc1.md](docs/release_notes_v1.0.0-rc1.md) |
 | 17 Go-live | Public dashboard on Streamlit Community Cloud reading a public release of aggregates only (`data/published`, 0.66 MB); settings in the secret store; daily refresh that rebuilds, attacks and republishes; landing page, grouped menu, cut-off on every page | [docs/go_live.md](docs/go_live.md) (hosting comparison and choice), `python -m pipeline.publish` |
 | 18 KPI explorer with privacy | 9 metrics, company → department → team, 4 roles from `demo_users.csv` with hashed sign-in; small groups AND their complements hidden in the data; found and fixed a leak that showed one person's salary by subtraction | `python -m tests.test_privacy` (15/15), `python -m tests.test_explorer_roles` (19/19), [docs/privacy_break_it.md](docs/privacy_break_it.md) |
 | 19 Metrics API and lineage | FastAPI: 5 metrics with value, definition, source, lineage and freshness; lineage diagrams generated from one module and checked against the warehouse | `python -m tests.test_api` (37/37), [docs/api.md](docs/api.md), [docs/lineage.md](docs/lineage.md) |
+| 20 Board pack and handover | 10-slide board pack rebuilt from the metric views (5 findings, 3 decisions, 1 recommendation not given yet); reconciliations and quality checks re-run on the live data; release notes | `python board/build_board_pack.py`, `python -m pipeline.check_live` ([docs/live_data_checks.md](docs/live_data_checks.md)), [RELEASE_NOTES.md](RELEASE_NOTES.md) |
 
 ## Tech stack
 Python 3.12 · DuckDB · pandas · Streamlit · Plotly · matplotlib + ReportLab (PDF) · openpyxl (Excel) · GitHub Actions
@@ -70,7 +79,16 @@ streamlit run app.py                 # then open http://localhost:8501
 
 # 7. Make the monthly report pack (in a second terminal, with the venv active)
 python build_report.py               # files appear in reports/
+
+# 8. Optional: what the live site serves, and the API
+python -m pipeline.publish           # writes the public release to data/published/
+PULSEIQ_DATA_SOURCE=published streamlit run app.py    # the dashboard exactly as the live site shows it
+uvicorn api.main:app --reload        # API on http://127.0.0.1:8000/docs
 ```
+
+**Sign-in for the KPI explorer** (optional; without it everyone gets the guest view): copy
+`.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` (Git ignores it), then run `python -m dashboard.auth`
+once per demo user and paste each printed line under `[auth]`.
 
 `run_pipeline.py` steps 5 to 7 compare with the course answer keys in `04_Validation_Vault/`. That folder is never
 committed, so on a fresh copy those steps print "not found" and are skipped. This is expected, not an error.
@@ -103,9 +121,23 @@ It can also be started by hand with any month. `.github/workflows/tests.yml` run
 **Safety:** the pack reads only `metrics.*` and `dq.*`, opens the database read-only, keeps small groups hidden,
 and refuses to build if a BLOCK-level quality check failed or the month is after the cut-off.
 
+## Live product (Tasks 17-19)
+* **Hosting:** dashboard on Streamlit Community Cloud, API on Render's free web service, both deployed from this
+  repository; why, and what a paid plan would change: [docs/go_live.md](docs/go_live.md).
+* **Data on the live site:** only `data/published/` (governed views, small groups and their complements hidden, no
+  person-level rows, no answer-key data). `pipeline/datasource.py` picks the warehouse locally and the release on a host.
+* **Refresh:** `.github/workflows/refresh_data.yml`, daily 06:15 India time and after merges; rebuild → quality gate →
+  publish → privacy attacks → commit only if the data changed → hosts redeploy.
+* **Roles in the KPI explorer:** guest and executive see the company; a manager sees their own team (no pay); HR sees
+  every level for people metrics and pay by team only in their own department; admin sees every aggregate.
+* **API:** `/metrics`, `/metrics/{id}`, `/metrics/{id}/history`, `/freshness`, `/health`; examples in [docs/api.md](docs/api.md).
+
 ## Troubleshooting
 | Message | Fix |
 |---|---|
+| `Sign-in is not set up on this copy` | Add the `[auth]` hashes to `.streamlit/secrets.toml` (see above) or the host's secret store. |
+| `Published data unchanged ... Nothing to commit.` | Not an error: the release already matches the warehouse. |
+| The live page or API is slow the first time | Free hosting sleeps when idle; the first visit wakes it (about a minute). |
 | `No matching distribution found for duckdb==1.5.6` | Your Python is too new or too old for the pinned build. Use Python 3.12 (`python3.12 -m venv .venv`). |
 | `Could not set lock on file ... pulseiq.duckdb` | The dashboard is open. Stop Streamlit (Ctrl+C), run the pipeline, start it again. |
 | `No database yet` / `No database at ...` | Run `python run_pipeline.py` first. |
@@ -125,21 +157,31 @@ wh.*   (star schema: 11 dimensions, 14 facts/targets)
 clean.*  (wh minus excluded rows)  ──►  metrics.*  (28 governed metric views, min group size)
    │
    ▼
-app.py + pages/  (Streamlit reads ONLY metrics.* and dq.*)
+metrics.*  ──►  build_report.py (monthly PDF + Excel)  ·  board/build_board_pack.py (board deck)
+   │  pipeline/publish.py     aggregates only, complementary suppression, byte-stable files
+   ▼
+data/published/*.parquet  (public release, committed; refreshed daily by GitHub Actions)
+   │
+   ├──►  app.py + pages/   live dashboard (Streamlit Community Cloud) - reads ONLY metrics.* and dq.*
+   └──►  api/main.py       Metrics API (Render) - 5 metrics with definition, source, lineage, freshness
 ```
 
 ## Folder map
 | Path | Contents |
 |---|---|
-| `pipeline/` | contracts, ETL, warehouse, quality checks, metric builder |
+| `pipeline/` | contracts, ETL, warehouse, quality checks, metric builder, public release (`publish.py`), data source switch, lineage, live checks |
+| `api/` | Metrics API (FastAPI); `render.yaml` deploys it |
+| `board/` | board pack builder; the deck is in `docs/board/` |
+| `config/` | department / team of each demo user |
+| `data/published/` | the public release the live site and API read (committed, refreshed by the bot) |
 | `sql/metric_views.sql` | every metric definition |
-| `sql/tNN_*.sql` | task views (t06 attendance ... t15 scorecard, t16 data cut-off and report stamp), built on the metric layer |
-| `tests/` | ETL tests, "testing the tests" for all 14 checks, hand checks, Phase 2/3 tests, new-department test |
+| `sql/tNN_*.sql` | task views (t06 attendance ... t15 scorecard, t16 data cut-off, t18 explorer and roles), built on the metric layer |
+| `tests/` | ETL tests, "testing the tests" for all 14 checks, hand checks, Phase 2/3 tests, new department, privacy attacks, roles, API |
 | `build_report.py`, `reports/` | Task 16 monthly pack builder; its output folder (not committed) |
-| `.github/workflows/` | scheduled monthly pack, tests on every pull request |
+| `.github/workflows/` | tests on every pull request, scheduled monthly pack, daily data refresh |
 | `requirements.txt`, `requirements-lock.txt` | pinned libraries; full lock of every sub-dependency |
 | `app.py`, `pages/`, `views/`, `dashboard/` | the web app |
-| `docs/` | ER diagram, contract notes, decisions (Phases 1 to 3), quality notes, hand checks, reconciliations, CEO questions |
+| `docs/` | ER diagram, contract notes, decisions (Phases 1 to 4), quality notes, hand checks, reconciliations, go-live, privacy break-it notes, API, lineage, live-data checks, demo plan, board pack |
 | `03_Data/`, `05_Starter/` | kit data and starter files (unchanged) |
 
 ## How I verified it works
@@ -154,12 +196,17 @@ app.py + pages/  (Streamlit reads ONLY metrics.* and dq.*)
 * Phase 4: the pack builds for all 18 months; `python -m tests.test_new_department` runs the whole pipeline and the pack
   on data with a new department (5/5); the two fixes leave every existing view identical (compared row by row);
   a fresh clone on Python 3.12 runs from this README alone ([docs/clean_machine_test.md](docs/clean_machine_test.md)).
+* Phase 4 (17-20): all 13 pages render from the public release alone; 15 privacy attacks find no leak (5 of them found
+  real leaks before the fix, `python -m tests.privacy_before_fix`); 19 role checks drive the explorer as each user;
+  37 API checks compare every value with the warehouse and run every documented example; the explorer equals the
+  governed views for every shown department-month; the live release reconciles to the answer keys (payroll 18/18,
+  finance 12 tie + 6 explained, departments 162 rows) and is byte-identical to a rebuild from the checked warehouse.
 
 ## Limitations and next steps
 * Forecast accuracy (M28) waits for actuals after Sep 2026. Until then the AI signals page shows a backtest, labelled as my own calculation.
 * Revenue, margin and DSO have no official target, so the scorecard shows no colour for them.
 * The calendar dimension ends in Dec 2026; forecasts for 2027 join on `forecast_month`.
-* Roles apply in the KPI explorer; the other pages show department-level aggregates to everyone (small groups
+* Roles apply in the KPI explorer; the other 11 pages show department-level aggregates to everyone (small groups
   and their complements hidden). Sign-in uses demo passwords, not company single sign-on.
+* Free hosting sleeps when idle (dashboard after 12 hours, API after 15 minutes). Known limits: [RELEASE_NOTES.md](RELEASE_NOTES.md).
 * The attrition model's scores are from one date, so predictions cannot yet be checked against who actually left.
-* Phase 4 next: board pack (20).

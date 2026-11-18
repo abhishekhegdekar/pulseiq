@@ -55,3 +55,5 @@ jobs:
           python -m tests.test_api
           python -m pipeline.lineage
           git diff --exit-code docs/lineage.md
+      - name: Task 20 - board pack builds from the metric views
+        run: python board/build_board_pack.py
