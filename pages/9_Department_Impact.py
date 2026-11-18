@@ -8,7 +8,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from dashboard.db import query
+from dashboard.db import answer_key_note, query
 from dashboard.style import BLUE, GREY, LAYOUT, ORANGE, PLOTLY_CONFIG, fmt_inr, fmt_month
 
 st.title("Department impact")
@@ -91,8 +91,8 @@ try:
 except duckdb.Error:
     ref, notes = pd.DataFrame(), pd.DataFrame()
 if ref.empty:
-    st.warning("Reference file not present on this machine. Copy 04_Validation_Vault into the repository folder and run: "
-               "python -m pipeline.reconcile_dept")
+    st.warning(answer_key_note("Reference file not present on this machine. Copy 04_Validation_Vault into the repository folder and run: "
+               "python -m pipeline.reconcile_dept"))
 else:
     same = int((ref.rows_different == 0).sum())
     st.subheader(f"{same} of {len(ref)} columns match the reference on every department-month")

@@ -14,10 +14,11 @@ __pycache__/
 .DS_Store
 __MACOSX/
 
-# Secrets: passwords, keys and tokens live in a local .env file that is never committed
+# Secrets: passwords, keys and tokens live in a local .env file or .streamlit/secrets.toml, never committed
 .env
 .env.*
 !.env.example
+.streamlit/secrets.toml
 
 # Task 16: monthly report packs are build output, rebuilt by: python build_report.py
 reports/

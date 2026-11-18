@@ -15,7 +15,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04   # pinned: "latest" changes underneath us (moving to Ubuntu 26)
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -42,3 +42,7 @@ jobs:
           python build_report.py --list
           for m in $(python build_report.py --list | tail -1 | tr -d ' ' | tr ',' ' '); do python build_report.py --month "$m" --format pdf; done
           python -m tests.test_new_department
+      - name: Task 17 - public release, every page renders from it
+        run: |
+          python -m pipeline.publish
+          python -m tests.test_pages

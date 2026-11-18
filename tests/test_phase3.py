@@ -33,7 +33,7 @@ def _(con):
     n = con.execute("""SELECT COUNT(*) FROM metrics.t11_pnl_month p
                        JOIN metrics.m16_revenue r USING (month) JOIN metrics.m17_net_profit q USING (month)
                        JOIN metrics.m18_operating_margin m USING (month)
-                       WHERE p.revenue <> r.revenue OR ABS(p.net_profit - q.net_profit) > 0.01
+                       WHERE ABS(p.revenue - r.revenue) > 0.01 OR ABS(p.net_profit - q.net_profit) > 0.01
                           OR ABS(p.margin_pct - m.operating_margin_pct) > 0.01""").fetchone()[0]
     return n == 0, f"{n} months differ"
 

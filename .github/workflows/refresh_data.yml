@@ -1,0 +1,65 @@
+# Task 17 (PQ-17) - Scheduled data refresh for the live dashboard and API
+#
+# WHEN IT RUNS
+#   * every day at 00:45 UTC = 06:15 India time, before the working day
+#   * after every merge to main that changes data, SQL or pipeline code (so the live site never lags the code)
+#   * by hand: GitHub -> Actions -> "Refresh live data" -> Run workflow
+#
+# WHAT IT DOES, on a fresh machine
+#   1. builds the warehouse from the CSV files in the repository        python run_pipeline.py
+#      (stops here if a BLOCK-level quality check fails: the live site keeps the last good data)
+#   2. writes the public release (aggregates only)                       python -m pipeline.publish
+#   3. commits data/published/ to main ONLY if the data really changed
+#   4. Streamlit Community Cloud and Render see the new commit and redeploy by themselves
+#
+# Needs: Settings -> Actions -> General -> Workflow permissions = "Read and write" (or the permission below).
+# If main is protected so that bots cannot push, allow github-actions in the rule or run step 4 as a pull request.
+
+name: Refresh live data
+
+on:
+  schedule:
+    - cron: "45 0 * * *"
+  push:
+    branches: [main]
+    paths: ["03_Data/**", "sql/**", "pipeline/**", "requirements.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-live-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04   # pinned: "latest" changes underneath us (moving to Ubuntu 26)
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install pinned libraries
+        run: pip install -r requirements.txt
+      - name: 1. Build the warehouse (stops on a BLOCK-level quality failure)
+        run: python run_pipeline.py
+      - name: 2. Write the public release
+        run: python -m pipeline.publish
+      - name: 3. Commit the release if it changed
+        run: |
+          git config user.name  "pulseiq-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/published
+          if git diff --cached --quiet; then
+            echo "### Data unchanged - nothing to publish" >> "$GITHUB_STEP_SUMMARY"
+          else
+            CUTOFF=$(python -c "import json; print(json.load(open('data/published/manifest.json'))['data_cutoff'])")
+            git commit -m "Data refresh: public release, data cut-off $CUTOFF"
+            git push
+            echo "### Published a new release (data cut-off $CUTOFF)" >> "$GITHUB_STEP_SUMMARY"
+          fi
