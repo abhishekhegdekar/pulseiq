@@ -242,7 +242,9 @@ FROM clean.payroll_dept_month GROUP BY 1;
 -- M10 Cost per head = employer cost / employees paid
 CREATE OR REPLACE VIEW metrics.m10_cost_per_head AS
 SELECT p.month, p.department_id, d.department_name, p.employees_paid,
-       ROUND(p.employer_cost / NULLIF(p.employees_paid, 0), 2) AS cost_per_head,
+       ROUND(ROUND(p.employer_cost, 2) / NULLIF(p.employees_paid, 0), 2) AS cost_per_head,
+       -- the total is rounded to the paisa BEFORE dividing: DuckDB adds in parallel, so an unrounded float total can
+       -- differ in its last binary digit between runs and flip the paisa of a result that ends in exactly half a paisa
        p.employees_paid AS group_size, g.min_group_size
 FROM clean.payroll_dept_month p JOIN wh.dim_department d USING (department_id)
 CROSS JOIN (SELECT min_group_size FROM metrics.metric_min_group WHERE metric_id = 'M10') g

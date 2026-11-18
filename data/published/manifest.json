@@ -1,9 +1,9 @@
 {
-  "published_at_utc": "2026-11-18T11:57:03Z",
+  "published_at_utc": "2026-11-18T16:26:44Z",
   "data_cutoff": "2026-09-30",
-  "source_load_run_id": "RUN-20261118-115655-6624",
-  "source_loaded_at_utc": "2026-11-18 11:56:57.062316",
-  "total_bytes": 678068,
+  "source_load_run_id": "RUN-20261118-162635-ebbc",
+  "source_loaded_at_utc": "2026-11-18 16:26:37.619478",
+  "total_bytes": 678067,
   "complement_departments": [
     "Legal & Compliance"
   ],
@@ -154,7 +154,7 @@
       "object": "metrics.m10_cost_per_head",
       "rows": 162,
       "bytes": 7010,
-      "content_hash": "bb79c6841d5bfcd4e6f7ca99cf544d62dc5f08ca0d0fed9dfe1682d1fd8e4bb9"
+      "content_hash": "c1576db474e84cd73f94b33bb3ccf697a976c02e3385a5cc79f4c81a7af45385"
     },
     "metrics__m11_overtime_share.parquet": {
       "object": "metrics.m11_overtime_share",
@@ -376,7 +376,7 @@
       "object": "metrics.t09_payroll_dept_month",
       "rows": 162,
       "bytes": 20555,
-      "content_hash": "78169af0d31d0b30d9183a6b0843f0f233c27f51563ee6750273ea2c21bdc8ef"
+      "content_hash": "58a93931802e40d6dc4c16baea3b90f35065f17840e483d83a214a17524da9d3"
     },
     "metrics__t09_payroll_level_month.parquet": {
       "object": "metrics.t09_payroll_level_month",
@@ -472,7 +472,7 @@
       "object": "metrics.t13_dept_month",
       "rows": 162,
       "bytes": 24858,
-      "content_hash": "8b1ae88be6a53551e9bf8a1c447c5abe07b6257bc93337602ea3daa88e365997"
+      "content_hash": "66cf2373471d4797440a0b6a03c1011540bfc6cbf3bddecc4b8fa92a46d50732"
     },
     "metrics__t14_anomaly_by_reason.parquet": {
       "object": "metrics.t14_anomaly_by_reason",
@@ -537,8 +537,8 @@
     "metrics__t18_explorer.parquet": {
       "object": "metrics.t18_explorer",
       "rows": 5922,
-      "bytes": 27744,
-      "content_hash": "ece2c25d134dd91996db767fc65fcc5a5cbccaa08bc19e39d5ab9a765f9e350b"
+      "bytes": 27743,
+      "content_hash": "ce5792b3ebb4fb8df2c9c1683a0f29c09782e473d07f2c5c1b3646816d074c84"
     },
     "metrics__t18_explorer_metrics.parquet": {
       "object": "metrics.t18_explorer_metrics",

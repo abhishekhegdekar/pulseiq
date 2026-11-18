@@ -232,3 +232,11 @@ From the lineage (docs/lineage.md, generated from pipeline/lineage.py): `fact_le
 `exits` or `headcount_end` breaks headcount and attrition; `fact_payroll.employer_cost` or `employee_key` breaks payroll
 cost. In practice none of them breaks silently: a renamed column is a missing contract column, so the ETL stops the
 load (tested in tests/test_etl.py), the refresh fails loudly and the live site keeps the last good release.
+
+## Task 20 - Which recommendation would you not give yet because the data is not strong enough?
+"Spend retention money where the attrition model says risk is high." The model flags Customer Support as the
+riskiest department (34% of people high risk), yet Customer Support has the lowest real attrition (5.6% over 12 months)
+while Operations & IT (27%) and Product & Design (24%) lose the most people. The model is a baseline demo version
+scored on one date, and we cannot yet check its scores against who actually left. Acting on it would send money to the
+wrong department. I would act on the attrition we can measure and validate the model against real exits up to Mar 2027
+first.
