@@ -6,11 +6,12 @@ automatic quality checks, defines every company metric once, and serves it on a 
 
 | Live | Link |
 |---|---|
-| Dashboard (public) | `https://<fill-in>.streamlit.app` |
-| Metrics API (public, docs at `/docs`) | `https://<fill-in>.onrender.com` |
+| Dashboard (public) | [pulseiq-zenith.streamlit.app](https://pulseiq-zenith.streamlit.app) |
+| Metrics API (public) | [pulseiq-metrics-api-fqfz.onrender.com](https://pulseiq-metrics-api-fqfz.onrender.com) · interactive docs: [pulseiq-metrics-api-fqfz.onrender.com/docs](https://pulseiq-metrics-api-fqfz.onrender.com/docs) |
 | Latest release | [`v1.0.0`](RELEASE_NOTES.md) · board pack: [docs/board/PulseIQ_Board_Pack.pptx](docs/board/PulseIQ_Board_Pack.pptx) |
 
 Data: fictional training data. The live site and API serve aggregates only; groups under the minimum size are hidden.
+Free hosting sleeps when idle: the first visit after a quiet spell takes about a minute to wake up.
 
 ## Phase 1 status (tag `phase-1`)
 | Task | What it does | Proof |
