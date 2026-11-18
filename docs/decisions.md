@@ -218,3 +218,10 @@ Streamlit Community Cloud for the dashboard (runs the app as it is, deploys from
 secret store) and Render's free web service for the API from the same repo. Both sleep when idle (12 hours / 15
 minutes). For a training project a one-minute wake-up is fine; if managers depended on it every morning I would pay
 for an always-on instance (Render from $7 a month), because a slow first page costs more than that in lost trust.
+
+## Task 18 - A manager has a team of 3. Should they see attrition for their team?
+No. One exit is 33%, the manager knows exactly who it was, and the number then says something about one person on a
+screen others can open. The metric dictionary sets 10 as the minimum group for attrition; the explorer hides it and
+says why. The manager looks at the department rate and talks to HR about their own team. The bigger lesson from
+breaking it on purpose: hiding small groups is not enough when the total is shown too (Executive Office's single salary
+could be worked out); fixed with complementary suppression. docs/privacy_break_it.md.

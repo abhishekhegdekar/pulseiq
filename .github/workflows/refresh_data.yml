@@ -9,8 +9,9 @@
 #   1. builds the warehouse from the CSV files in the repository        python run_pipeline.py
 #      (stops here if a BLOCK-level quality check fails: the live site keeps the last good data)
 #   2. writes the public release (aggregates only)                       python -m pipeline.publish
-#   3. commits data/published/ to main ONLY if the data really changed
-#   4. Streamlit Community Cloud and Render see the new commit and redeploy by themselves
+#   3. attacks the release on purpose; stops if any privacy check fails  python -m tests.test_privacy
+#   4. commits data/published/ to main ONLY if the data really changed
+#   5. Streamlit Community Cloud and Render see the new commit and redeploy by themselves
 #
 # Needs: Settings -> Actions -> General -> Workflow permissions = "Read and write" (or the permission below).
 # If main is protected so that bots cannot push, allow github-actions in the rule or run step 4 as a pull request.
@@ -50,7 +51,9 @@ jobs:
         run: python run_pipeline.py
       - name: 2. Write the public release
         run: python -m pipeline.publish
-      - name: 3. Commit the release if it changed
+      - name: 3. Privacy attacks on the release
+        run: python -m tests.test_privacy
+      - name: 4. Commit the release if it changed
         run: |
           git config user.name  "pulseiq-data-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
