@@ -125,8 +125,12 @@ def _(con):
                        JOIN metrics.m08_net_pay b USING (month, department_id)
                        JOIN metrics.m09_payroll_cost c USING (month, department_id)
                        JOIN metrics.m10_cost_per_head d USING (month, department_id)
-                       WHERE t.gross_pay <> a.gross_pay OR t.net_pay <> b.net_pay OR t.employer_cost <> c.employer_cost
-                          OR t.cost_per_employee <> d.cost_per_head""").fetchone()[0]
+                       -- DuckDB adds in parallel, so a float sum can differ in its last binary digit from run to run;
+                       -- totals must agree to the paisa, and cost per employee (each view rounds it to 2 decimals) to
+                       -- one paisa, because a value ending in ...5 can round either way
+                       WHERE ABS(t.gross_pay - a.gross_pay) > 0.005 OR ABS(t.net_pay - b.net_pay) > 0.005
+                          OR ABS(t.employer_cost - c.employer_cost) > 0.005
+                          OR ABS(t.cost_per_employee - d.cost_per_head) > 0.0101""").fetchone()[0]
     return n == 0, f"{n} mismatches"
 
 

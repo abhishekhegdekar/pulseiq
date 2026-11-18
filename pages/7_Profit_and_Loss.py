@@ -8,7 +8,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from dashboard.db import query
+from dashboard.db import answer_key_note, query
 from dashboard.style import BLUE, GREY, LAYOUT, ORANGE, PLOTLY_CONFIG, fmt_inr, fmt_month
 
 st.title("Profit and loss")
@@ -162,8 +162,8 @@ st.subheader("Monthly tie-out to the headline finance figures")
 st.caption("The README sheet lists row counts only and has no profit figures. The monthly revenue, expense, profit, bank and "
            "receivables figures are in the answer key in the validation vault, so that is what we tie to.")
 if tie.empty:
-    st.warning("Answer key not present on this machine. Copy 04_Validation_Vault into the repository folder and run the "
-               "pipeline to fill this table.")
+    st.warning(answer_key_note("Answer key not present on this machine. Copy 04_Validation_Vault into the repository folder and run the "
+               "pipeline to fill this table."))
 else:
     n_tie, n_exp = int((tie.status == "TIES").sum()), int((tie.status == "EXPLAINED").sum())
     st.markdown(f"**{n_tie} months tie exactly, {n_exp} explained, {int((tie.status == 'DIFFERENCE').sum())} unexplained.**")
