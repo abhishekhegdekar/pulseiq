@@ -6,6 +6,8 @@ data**), built in four phases from 29 raw CSV files to a live dashboard, an API 
 
 ## [1.0.0] - first full release
 
+Live: dashboard [pulseiq-zenith.streamlit.app](https://pulseiq-zenith.streamlit.app) · Metrics API [pulseiq-metrics-api-fqfz.onrender.com](https://pulseiq-metrics-api-fqfz.onrender.com) ([docs](https://pulseiq-metrics-api-fqfz.onrender.com/docs)).
+
 ### What is included
 | Area | What you get | Where |
 |---|---|---|
