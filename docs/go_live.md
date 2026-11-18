@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Live dashboard** | `https://<fill-in>.streamlit.app` |
-| **Live Metrics API** (Task 19) | `https://<fill-in>.onrender.com` (docs at `/docs`) |
+| **Live dashboard** | [pulseiq-zenith.streamlit.app](https://pulseiq-zenith.streamlit.app) (public, no sign-in needed; KPI explorer sign-in for the demo roles) |
+| **Live Metrics API** (Task 19) | [pulseiq-metrics-api-fqfz.onrender.com](https://pulseiq-metrics-api-fqfz.onrender.com) (docs at [/docs](https://pulseiq-metrics-api-fqfz.onrender.com/docs), health at [/health](https://pulseiq-metrics-api-fqfz.onrender.com/health)) |
 | **Code** | private repository `abhishekhegdekar/pulseiq` (company); the dashboard and API are public, the code is not |
 
 ## 1. Hosting options compared (checked 18 Nov 2026)
@@ -73,16 +73,21 @@ that commit by themselves. The dashboard sidebar and the API's `/freshness` show
 2. New → Blueprint → pick the repository → Render reads `render.yaml` → Apply.
 3. Wait for the first deploy; open `https://<service>.onrender.com/health`.
 
-**After both:** run `python -m pipeline.check_live --api <api url> --app <app url>` and fill in the links above.
+**After both:** `python -m pipeline.check_live --api https://pulseiq-metrics-api-fqfz.onrender.com --app https://pulseiq-zenith.streamlit.app` checks the live API and dashboard against the
+checked warehouse and the answer keys; the result is in [docs/live_data_checks.md](live_data_checks.md).
+
+**Deployed on 18-19 Nov 2026:** Streamlit Community Cloud (Python 3.12, secrets pasted in the app's Secrets box, sharing
+set to public) and Render (Blueprint from `render.yaml`, free plan, Singapore). Both deploy from `main`.
 
 ## 6. Test as a stranger and on a phone
 
 | Test | Result |
 |---|---|
-| Link opens on a phone (screenshot) | _fill in_ |
-| Someone who never saw PulseIQ finds the company headcount without help | _who, how long, what they clicked_ |
-| Link opens in a private window (not signed in) | _fill in_ |
-| Sidebar shows the data cut-off | _fill in_ |
+| Link opens on a phone (screenshot) | Yes, 18 Nov 2026: home page, menu and pages work on a phone browser |
+| Someone who never saw PulseIQ finds the company headcount without help | To do before submission |
+| Link opens in a private window (not signed in) | Yes: no login wall; sidebar says "Public release"; Payroll page shows the answer-key note instead of the table; KPI explorer sign-in as admin.demo works, a wrong password is refused |
+| Live API answers from the public release | Yes: `/health` returns `"source":"published"`, data cut-off 2026-09-30; `/metrics/M09?month=2026-09` = 55,519,621.87, the same as the dashboard |
+| Sidebar shows the data cut-off | Yes: "Data cut-off: 30 Sep 2026 · Last loaded 18 Nov 2026 11:49 UTC · Quality checks 14 run, 0 blocking" |
 
 The landing page puts **headcount** first in "at a glance", and the menu is grouped (Start, People, Money,
 Insight), so a stranger should find it in one look.

@@ -4,7 +4,7 @@ The live dashboard and API serve the public release in data/published (pipeline/
 release, and optionally the deployed services, against the course answer keys and the quality gate:
 
     python -m pipeline.check_live
-    python -m pipeline.check_live --api https://<api>.onrender.com --app https://<app>.streamlit.app
+    python -m pipeline.check_live --api https://pulseiq-metrics-api-fqfz.onrender.com --app https://pulseiq-zenith.streamlit.app
 
   1. Release = checked warehouse   rebuilding the release from the local warehouse gives byte-identical content
   2. Quality checks (live)         dq.v_dq_latest in the release: all 14 ran, 0 blocking failures
@@ -177,11 +177,26 @@ def finish(args, skip_key=False) -> int:
         except Exception as e:  # noqa: BLE001 - report, do not crash
             record("6. Live API", f"could not be reached: {e}", False, "free plan: the first call after 15 idle minutes can take a minute; retry")
     if args.app:
-        try:
-            with urllib.request.urlopen(urllib.request.Request(args.app, headers={"User-Agent": "pulseiq-check"}), timeout=120) as r:
-                record("7. Live dashboard answers", f"HTTP {r.status} at {args.app}", r.status == 200)
-        except Exception as e:  # noqa: BLE001
-            record("7. Live dashboard answers", f"could not be reached: {e}", False, "a sleeping app wakes on the first visit")
+        # Streamlit Community Cloud answers a first visit with a redirect that sets a cookie and comes back, so the
+        # check keeps cookies like a browser does. It asks the app's own health endpoint (/~/+/_stcore/health on
+        # Community Cloud, /_stcore/health when run locally): "ok" means the Streamlit server behind the page is running.
+        opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor())
+        base, last = args.app.rstrip("/"), None
+        for path in ("/~/+/_stcore/health", "/_stcore/health"):
+            try:
+                with opener.open(urllib.request.Request(base + path, headers={"User-Agent": "Mozilla/5.0 (pulseiq-check)"}),
+                                 timeout=120) as r:
+                    body = r.read(200).decode("utf-8", "replace").strip()
+                    if r.status == 200 and body == "ok":
+                        last = None
+                        record("7. Live dashboard answers", f"HTTP 200, health 'ok' at {base}{path}", True)
+                        break
+                    last = f"HTTP {r.status} at {path}: {body[:40]!r}"
+            except Exception as e:  # noqa: BLE001
+                last = f"{path}: {e}"
+        if last:
+            record("7. Live dashboard answers", f"could not be reached ({last})", False,
+                   "a sleeping app wakes on the first visit: open the link in a browser, then run this again")
 
     now = datetime.now(timezone.utc).strftime("%d %b %Y %H:%M UTC")
     man = datasource.manifest()

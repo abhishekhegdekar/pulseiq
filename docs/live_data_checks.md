@@ -1,8 +1,8 @@
 # Live data checks (Task 20)
 
-Run: 18 Nov 2026 16:31 UTC · release published 2026-11-18T16:26:44Z · data cut-off 2026-09-30
+Run: 18 Nov 2026 18:53 UTC · release published 2026-11-18T16:26:44Z · data cut-off 2026-09-30 · API https://pulseiq-metrics-api-fqfz.onrender.com · app https://pulseiq-zenith.streamlit.app
 
-Command: `python -m pipeline.check_live`
+Command: `python -m pipeline.check_live --api https://pulseiq-metrics-api-fqfz.onrender.com --app https://pulseiq-zenith.streamlit.app`
 
 | Check | Result | Pass | Note |
 |---|---|---|---|
@@ -11,6 +11,11 @@ Command: `python -m pipeline.check_live`
 | 3. Payroll on live data vs answer key PQ-09 | 18 of 18 months reconcile (employees paid, gross, net, employer cost) | ✅ |  |
 | 4. Finance on live data vs answer key PQ-09 | 12 months tie, 6 explained, 0 unexplained | ✅ | explained = key revenue includes interest income (account 4900); Jun 2026 ledger salary posting ₹18,450 (DQ-C01, Finance to correct) |
 | 5. Departments on live data vs reference PQ-13 | 162 department-months; 9 of 9 people and money columns match on every row; task columns: tasks 143/162, tasks_done 143/162, task_completion_rate_pct 157/162 | ✅ | task columns differ only by the 20 tasks quarantined by contracts (docs/department_reconciliation.md); Executive Office and Legal & Compliance are not in the public release (privacy) |
+| 6a. Live API /health | HTTP 200, data cut-off 2026-09-30, source published | ✅ |  |
+| 6b. Live API /freshness | Data is complete up to 30 Sep 2026: every monthly feed (payroll, headcount, attendance, cl... | ✅ |  |
+| 6c. Live API payroll (M09) vs answer key | 18 of 18 months | ✅ |  |
+| 6d. Live API revenue (M16) = checked release | 18 of 18 months | ✅ |  |
+| 7. Live dashboard answers | HTTP 200, health 'ok' at https://pulseiq-zenith.streamlit.app/~/+/_stcore/health | ✅ |  |
 
 ## Payroll, live data vs key
 
