@@ -43,14 +43,14 @@ with left:
     ])
     fig.update_layout(**{**LAYOUT, "barmode": "stack", "bargap": 0.35, "showlegend": True,
                          "legend": dict(orientation="h", y=1.1, x=0)})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 with right:
     st.subheader("Bucket check")
     v = age.rename(columns={"bucket": "Days past due", "invoices": "Invoices", "open_amount": "Open amount",
                             "not_yet_due": "Not due yet", "past_due": "Past due"})[
         ["Days past due", "Invoices", "Open amount", "Not due yet", "Past due"]]
     st.dataframe(v.style.format({c: "₹{:,.0f}" for c in ["Open amount", "Not due yet", "Past due"]}), hide_index=True,
-                 use_container_width=True)
+                 width="stretch")
     st.markdown(f"**Buckets add up to ₹{total:,.0f}**, the same as the ledger receivables account 1100 "
                 f"({'✅ ties' if (checks.Status == 'TIES').all() else '⚠️ check below'}). "
                 "No invoice is 31-60 days past due today, so that bucket is correctly zero.")
@@ -68,7 +68,7 @@ show = p.rename(columns={"client_name": "Client", "priority": "Priority", "overd
                          "older_than_60_days": "Over 60 days", "total_open": "All open"})[
     ["Priority", "Client", "Overdue", "Overdue invoices", "Oldest (days past due)", "Over 60 days", "All open"]]
 st.dataframe(show.style.format({"Overdue": "₹{:,.0f}", "Over 60 days": lambda x: "–" if x == 0 else f"₹{x:,.0f}",
-                                "All open": "₹{:,.0f}"}), hide_index=True, use_container_width=True,
+                                "All open": "₹{:,.0f}"}), hide_index=True, width="stretch",
              height=36 * (len(show) + 1) + 3)
 st.caption("Sorted the way a collections team works: old debt first (it gets harder to collect), then by amount.")
 
@@ -86,14 +86,14 @@ fig = go.Figure([
 ])
 fig.update_layout(**{**LAYOUT, "barmode": "stack", "height": 380, "showlegend": True,
                      "legend": dict(orientation="h", y=1.1, x=0)}, xaxis_title="Days from invoice to last payment")
-st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 with st.expander("All 28 clients"):
     a = cli.rename(columns={"client_name": "Client", "payment_behaviour": "Payer type", "payment_terms_days": "Terms (days)",
                             "paid_invoices": "Paid invoices", "avg_days_to_pay": "Average days to pay",
                             "days_over_terms": "Days over terms", "billed_and_paid": "Billed and paid"})[
         ["Client", "Payer type", "Terms (days)", "Average days to pay", "Days over terms", "Paid invoices", "Billed and paid"]]
     st.dataframe(a.style.format({"Average days to pay": "{:.1f}", "Days over terms": "{:+.1f}", "Billed and paid": "₹{:,.0f}"}),
-                 hide_index=True, use_container_width=True)
+                 hide_index=True, width="stretch")
     st.caption("Paid invoices only, so a slow client's average is its best case: what it still owes is not counted.")
 
 # ------------------------------------------------------------------ cash
@@ -110,7 +110,7 @@ fig = go.Figure([
 ])
 fig.update_layout(**{**LAYOUT, "barmode": "group", "bargap": 0.25, "showlegend": True,
                      "legend": dict(orientation="h", y=1.1, x=0)})
-st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 choice = st.select_slider("Month detail", options=months, value=months[-1], format_func=fmt_month)
 c = cash[cash.month.dt.date == choice].iloc[0]
 d = st.columns(6)
@@ -126,7 +126,7 @@ st.markdown("**Insight:** profit is not cash. Salaries are paid the month after 
 
 st.header("Checks")
 st.dataframe(checks.style.format({"First total": "₹{:,.2f}", "Second total": "₹{:,.2f}", "Difference": "₹{:,.2f}"}),
-             hide_index=True, use_container_width=True)
+             hide_index=True, width="stretch")
 
 with st.expander("Think for yourself: a big client always pays at 75 days. Is that a risk?"):
     st.markdown("""

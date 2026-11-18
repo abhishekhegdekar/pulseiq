@@ -46,7 +46,7 @@ with left:
     ])
     fig.update_layout(**{**LAYOUT, "barmode": "group", "bargap": 0.25, "showlegend": True,
                          "legend": dict(orientation="h", y=1.1, x=0)})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 with right:
     worst, best = pnl.loc[pnl.margin_pct.idxmin()], pnl.loc[pnl.margin_pct.idxmax()]
     st.subheader(f"Margin ranged from {worst.margin_pct:.1f}% ({fmt_month(worst.month)}) to "
@@ -56,7 +56,7 @@ with right:
     fig.add_hline(y=100 * prof / rev, line=dict(color=GREY, width=1, dash="dot"),
                   annotation_text="period margin", annotation_position="top left")
     fig.update_layout(**LAYOUT, yaxis_ticksuffix="%")
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 
 # ------------------------------------------------------------------ P&L table with a month selector
 st.header("P&L table")
@@ -86,7 +86,7 @@ show["Line"] = show.Line.str.replace("**", "", regex=False)
 st.subheader(f"{fmt_month(pd.Timestamp(choice))}: net profit {fmt_inr(m.net_profit)} on revenue {fmt_inr(m.revenue)}, "
              f"margin {m.margin_pct:.2f}%")
 st.dataframe(show.style.format({"Amount": "₹{:,.2f}", "% of revenue": "{:.1f}%"}), hide_index=True,
-             use_container_width=True, height=36 * (len(show) + 1) + 3)
+             width="stretch", height=36 * (len(show) + 1) + 3)
 
 # ------------------------------------------------------------------ categories and vendors
 st.header("Where the money goes")
@@ -104,7 +104,7 @@ with left:
     fig = go.Figure(go.Bar(y=cat.account_name, x=cat.amount, orientation="h", marker_color=colors,
                            hovertemplate="%{y}: ₹%{x:,.0f}<extra></extra>"))
     fig.update_layout(**{**LAYOUT, "height": 420})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.caption("From the ledger, after the March 2026 accrual and its April reversal. Payroll accounts 5001-5005 are left "
                "out so the smaller categories stay readable.")
 with right:
@@ -113,7 +113,7 @@ with right:
                            customdata=top[["category", "bills"]],
                            hovertemplate="%{y}<br>%{customdata[0]}: ₹%{x:,.0f} (%{customdata[1]} bills)<extra></extra>"))
     fig.update_layout(**{**LAYOUT, "height": 420})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.caption("Amounts before GST, because GST is recoverable and is not a cost.")
 
 # ------------------------------------------------------------------ findings
@@ -146,11 +146,11 @@ checks = query("SELECT check_name AS \"Check\", value_a AS \"First total\", valu
                "status AS \"Status\" FROM metrics.t11_checks ORDER BY sort_order")
 st.subheader(f"{int((checks.Status == 'TIES').sum())} of {len(checks)} checks inside the books tie")
 st.dataframe(checks.style.format({"First total": "₹{:,.2f}", "Second total": "₹{:,.2f}", "Difference": "₹{:,.2f}"}),
-             hide_index=True, use_container_width=True)
+             hide_index=True, width="stretch")
 groups = query("SELECT is_group AS \"Group account?\", statement AS \"Statement\", accounts AS \"Accounts\", "
                "journal_lines AS \"Journal lines\" FROM metrics.t11_account_groups ORDER BY 1, 2")
 with st.expander("Group accounts vs detail accounts"):
-    st.dataframe(groups, hide_index=True, use_container_width=True)
+    st.dataframe(groups, hide_index=True, width="stretch")
     st.caption("All 6,784 journal lines sit on detail accounts, so filtering to is_group = 'N' removes nothing today. "
                "The filter stays in the view so a future posting to a heading cannot be double counted.")
 
@@ -174,7 +174,7 @@ else:
     st.dataframe(v[["Month", "Revenue", "Δ revenue", "Δ expense", "Net profit", "Δ profit", "Δ bank", "Δ receivables",
                     "Status", "Why"]].style.format({c: "₹{:,.2f}" for c in ["Revenue", "Δ revenue", "Δ expense", "Net profit",
                                                                              "Δ profit", "Δ bank", "Δ receivables"]}),
-                 hide_index=True, use_container_width=True, height=36 * (len(v) + 1) + 3)
+                 hide_index=True, width="stretch", height=36 * (len(v) + 1) + 3)
 
 with st.expander("Think for yourself: revenue grew but margin fell"):
     st.markdown("""

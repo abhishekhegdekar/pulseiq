@@ -70,7 +70,7 @@ fig = go.Figure([
 ])
 fig.update_layout(**{**LAYOUT, "barmode": "stack", "bargap": 0.3, "showlegend": True,
                      "legend": dict(orientation="h", y=1.1, x=0, traceorder="normal")})
-st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 st.markdown(f"**Insight:** {vol} of {exits} exits ({100 * vol / max(exits, 1):.0f}%) were resignations, so most "
             "attrition is people choosing to go, which retention work can influence.")
 
@@ -95,7 +95,7 @@ with left:
                       annotation_text=f"company {float(comp.iloc[0, 0]):.1f}%", annotation_font_color=BLUE,
                       annotation_position="bottom right")
     fig.update_layout(**{**LAYOUT, "height": max(260, 32 * len(d12))})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.markdown(f"**Insight:** {int(top.exits_12m)} leavers out of about {top.avg_headcount_12m:.0f} people in the 12 months "
                 f"to {fmt_month(end)}. Small departments swing a lot: one exit in a team of 16 is 6 points.")
 
@@ -112,7 +112,7 @@ with right:
                            text=tb.exits.astype(int), textposition="outside", cliponaxis=False,
                            hovertemplate="%{x}: %{y} leavers<extra></extra>"))
     fig.update_layout(**{**LAYOUT, "bargap": 0.35})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.markdown("**Insight:** tenure at exit = exit date − hire date. Whole company (a department view of single "
                 "leavers would point at people); the department table below uses 12-month windows instead.")
 
@@ -125,7 +125,7 @@ td = query("""SELECT department_name AS "Department", leavers_12m AS "Leavers", 
 tot12 = query("""SELECT SUM(exits) FROM metrics.t07_exits_by_tenure_company WHERE month > ? AND month <= ?""",
               (pd.Timestamp(end) - pd.DateOffset(months=12), end)).iloc[0, 0] or 0
 rest = int(tot12) - int(td["Leavers"].sum())
-st.dataframe(td, hide_index=True, use_container_width=True)
+st.dataframe(td, hide_index=True, width="stretch")
 st.caption(f"Only departments with at least 5 leavers in the window are listed. The other {rest} leavers are in "
            "departments with fewer than 5 and are counted in the company chart above only.")
 
@@ -167,7 +167,7 @@ with st.container(border=True):
     fig.update_layout(**{**LAYOUT, "barmode": "stack", "showlegend": True, "height": max(240, 34 * len(rg) + 40),
                          "legend": dict(orientation="h", y=1.12, x=0, traceorder="normal"),
                          "xaxis": dict(showgrid=False, title="share of people (%)", ticksuffix="%")})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     hidden = int(rc.employees_scored) - shown
     st.caption(f"{shown} of {int(rc.employees_scored)} scored people are in groups shown here"
                + (f"; {hidden} are in groups under 10 people and are hidden." if hidden else "."))
@@ -183,7 +183,7 @@ with st.container(border=True):
     ])
     fig.update_layout(**{**LAYOUT, "barmode": "stack", "showlegend": True, "height": 260,
                          "legend": dict(orientation="h", y=1.15, x=0, traceorder="normal")})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.caption("Each High or Medium person has up to 3 reasons from the model; reasons are grouped into 5 themes "
                "and counted. A reason is what moved the score, not a proven cause.")
 

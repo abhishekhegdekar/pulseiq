@@ -43,7 +43,7 @@ fig = go.Figure(go.Bar(y=pay.reason, x=pay.money_at_risk, orientation="h", marke
                        cliponaxis=False,
                        hovertemplate="%{y}: ₹%{x:,.0f} over %{customdata[0]} flags, average score %{customdata[1]:.2f}<extra></extra>"))
 fig.update_layout(**{**LAYOUT, "height": 300, "margin": dict(l=8, r=70, t=8, b=8)})
-st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 st.markdown(f"**In plain English:** the model marked {int(pay['flags'].sum())} payslips as unusual. The rupee figure is an estimate of how much "
             "money each payslip touches, not money lost. Start at the top, but look at the score too: the largest group averages only 0.73, "
             "while *deductions exceed gross pay* is small in rupees and scores highest (0.91).")
@@ -53,7 +53,7 @@ st.markdown(LABEL)
 fig = go.Figure(go.Bar(y=att.reason, x=att['flags'], orientation="h", marker_color=GREY, text=att['flags'].astype(int), textposition="outside",
                        cliponaxis=False, hovertemplate="%{y}: %{x} flags<extra></extra>"))
 fig.update_layout(**{**LAYOUT, "height": 220, "margin": dict(l=8, r=40, t=8, b=8)})
-st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 st.markdown("**In plain English:** money at risk is blank for attendance by contract, so it is shown as a count and never as ₹0. "
             "Many of these will have a good reason, such as approved long leave. They are questions for HR, not findings.")
 
@@ -81,7 +81,7 @@ def band_chart(act, fc, hover):
     return fig
 
 
-st.plotly_chart(band_chart(act, fc, "%{y:.1f}"), use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(band_chart(act, fc, "%{y:.1f}"), width="stretch", config=PLOTLY_CONFIG)
 st.markdown(f"**In plain English:** headcount jumped to {last.actual:.0f} in {fmt_month(last.month)}, but the forecast for "
             f"{fmt_month(first.month)} is {first.forecast:.1f}, with a top of range of {first.upper_80:.1f}. The method fits a straight line "
             "through 36 months, so it does not start from the latest month. Read this forecast as a long-run trend, and do not "
@@ -91,7 +91,7 @@ ar = fv[fv.metric == "attrition_rate_monthly_pct"]
 aa, af = ar[ar.actual.notna()], ar[ar.forecast.notna()]
 st.subheader(f"Attrition is forecast at {af.forecast.min():.1f}% to {af.forecast.max():.1f}% a month")
 st.markdown(LABEL)
-st.plotly_chart(band_chart(aa, af, "%{y:.2f}%"), use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(band_chart(aa, af, "%{y:.2f}%"), width="stretch", config=PLOTLY_CONFIG)
 st.markdown("**In plain English:** the shaded area is where the model expects the true value 8 times out of 10. It is wide compared "
             "with the forecast itself, so a single month inside the range tells you very little.")
 
@@ -103,20 +103,20 @@ e = err.assign(Month=err.forecast_month.dt.strftime("%b %Y")).rename(columns={
     "forecast_value": "Forecast", "lower_80": "Low (80%)", "upper_80": "High (80%)", "actual_value": "Actual",
     "abs_pct_error": "Error %", "status": "Status"})[["Month", "Forecast", "Low (80%)", "High (80%)", "Actual", "Error %", "Status"]]
 st.dataframe(e.style.format({"Forecast": "{:.1f}", "Low (80%)": "{:.1f}", "High (80%)": "{:.1f}"}, na_rep="–"),
-             hide_index=True, use_container_width=True)
+             hide_index=True, width="stretch")
 
 st.subheader(f"What we can test: the same method, run on past months, missed by {bs.method_mape.min():.1f}% to {bs.method_mape.max():.1f}%")
 st.markdown("🧮 **My own backtest of the AI method, for human review.** Not the model's reported accuracy.")
 st.dataframe(bs.rename(columns={"trained_through": "Trained through", "months_measured": "Months measured",
                                 "method_mape": "Method error %", "naive_mape": "Naive error %"})[
-    ["Trained through", "Months measured", "Method error %", "Naive error %"]], hide_index=True, use_container_width=True)
+    ["Trained through", "Months measured", "Method error %", "Naive error %"]], hide_index=True, width="stretch")
 done = bt[bt.actual.notna()].assign(Month=lambda d: d.month.dt.strftime("%b %Y"))
 with st.expander("Month by month"):
     st.dataframe(done.rename(columns={"trained_through": "Trained through", "method_forecast": "Method forecast", "actual": "Actual",
                                       "naive_forecast": "Naive forecast", "method_error_pct": "Method error %",
                                       "naive_error_pct": "Naive error %"})[
         ["Trained through", "Month", "Method forecast", "Naive forecast", "Actual", "Method error %", "Naive error %"]],
-        hide_index=True, use_container_width=True)
+        hide_index=True, width="stretch")
 later = bs[bs.origin == bs.origin.max()].iloc[0]
 early = bs[bs.origin == bs.origin.min()].iloc[0]
 st.markdown(f"**In plain English:** I rebuilt the published method (a straight line through 36 months, plus half-strength seasonality). "
@@ -134,7 +134,7 @@ fig = go.Figure(go.Bar(y=rd.group_value, x=rd.high_risk_share_pct, orientation="
                        customdata=rd.employees_scored, hovertemplate="%{y}: %{x:.1f}% of %{customdata} people<extra></extra>"))
 fig.add_vline(x=10, line=dict(color=BLUE, width=1, dash="dot"), annotation_text="10% by design", annotation_position="top")
 fig.update_layout(**{**LAYOUT, "height": 320, "margin": dict(l=8, r=8, t=24, b=8)}, xaxis_ticksuffix="%")
-st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 st.markdown("**In plain English:** High means the top 10% of scores, so about a tenth of the company is always High, even in a calm "
             "year. Use the differences between departments, and never a list of names. "
             f"{int(risk.stale_rows_excluded)} old scores were left out as stale. Model note: *{risk.model_note}*")

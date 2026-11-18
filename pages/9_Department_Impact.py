@@ -60,7 +60,7 @@ for _, d in chart[flat].sort_values("attrition", ascending=False).iterrows():
     label_y = d.attrition if label_y is None else min(d.attrition, label_y - top_y * 0.065)
     fig.add_annotation(x=0.22, y=label_y, text=f"{d.department_name} ({d.attrition:.1f}%)", showarrow=False, xanchor="left",
                        font=dict(size=12))
-st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 hidden_txt = f" {', '.join(small)} is left out because its attrition falls under the 10-person minimum in part of this period." if small else ""
 st.caption("Bubble size = payroll cost. Six departments sit at or near zero overtime because their roles are not overtime-eligible, "
            f"so compare overtime only among the eligible ones.{hidden_txt}")
@@ -73,7 +73,7 @@ show = t.assign(att=["hidden" if h else f"{a:.1f}%" for h, a in zip(t.hidden, t.
      "Leave days per head (month)"]]
 st.dataframe(show.style.format({"Payroll cost": "₹{:,.0f}", "Cost per head (month)": "₹{:,.0f}", "Overtime cost": "₹{:,.0f}",
                                 "Overtime share": "{:.2f}%", "Leave days per head (month)": "{:.2f}"}),
-             hide_index=True, use_container_width=True, height=36 * (len(show) + 1) + 3)
+             hide_index=True, width="stretch", height=36 * (len(show) + 1) + 3)
 
 with st.expander("One row per department and month"):
     months = sorted(df.month.dt.date.unique())
@@ -81,7 +81,7 @@ with st.expander("One row per department and month"):
     m = df[df.month.dt.date == choice].sort_values("employer_cost", ascending=False)
     st.dataframe(m[["department_name", "headcount_end", "employees_paid", "employer_cost", "overtime_cost", "overtime_hours",
                     "leave_days_per_head", "attendance_rate", "attrition_rate_pct", "tasks", "tasks_done"]],
-                 hide_index=True, use_container_width=True)
+                 hide_index=True, width="stretch")
 
 # ------------------------------------------------------------------ reference comparison
 st.header("Comparison with the reference summary")
@@ -100,11 +100,11 @@ else:
                                      "rows_different": "Rows different", "our_total": "Our total", "reference_total": "Reference total",
                                      "status": "Status"})[["Column", "Rows compared", "Rows matching", "Rows different", "Our total",
                                                            "Reference total", "Status"]].style.format(
-        {"Our total": "{:,.2f}", "Reference total": "{:,.2f}"}), hide_index=True, use_container_width=True, height=36 * (len(ref) + 1) + 3)
+        {"Our total": "{:,.2f}", "Reference total": "{:,.2f}"}), hide_index=True, width="stretch", height=36 * (len(ref) + 1) + 3)
     if not notes.empty:
         st.markdown("**Differences that remain**")
         st.dataframe(notes.assign(month=notes.month.dt.strftime("%b %Y"), explanation=notes.explanation.fillna("Not explained yet: investigate")),
-                     hide_index=True, use_container_width=True)
+                     hide_index=True, width="stretch")
         st.markdown("**Why:** our contract quarantined 20 tasks with impossible dates (finished before they started, or Done with no date). "
                     "The reference still counts them. Each gap equals those tasks exactly, so we keep them out and explain the gap. "
                     "Tasks are placed in the month their sprint starts, as the reference does.")
