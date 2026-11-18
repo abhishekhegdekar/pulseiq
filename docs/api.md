@@ -48,15 +48,15 @@ Response `200` (trimmed):
 {
   "data_cutoff": "2026-09-30",
   "latest_complete_month": "2026-09",
-  "loaded_at_utc": "2026-11-18 11:12:56.957961",
-  "published_at_utc": "2026-11-18T11:41:07Z",
+  "loaded_at_utc": "2026-11-18 11:49:38.101790",
+  "published_at_utc": "2026-11-18T11:57:03Z",
   "quality_checks": {
     "run": 14,
     "passed": 5,
     "blocking_failures": 0
   },
   "refresh_schedule": "Daily at 06:15 India time (00:45 UTC); a new release is published only when the data changes.",
-  "statement": "Data is complete up to 30 Sep 2026: every monthly feed (payroll, headcount, attendance, closed ledger periods) has data to this date and nothing later is included. Loaded 18 Nov 2026 11:12 UTC, published 2026-11-18T11:41:07Z. Daily at 06:15 India time (00:45 UTC); a new release is published only when the data changes."
+  "statement": "Data is complete up to 30 Sep 2026: every monthly feed (payroll, headcount, attendance, closed ledger periods) has data to this date and nothing later is included. Loaded 18 Nov 2026 11:49 UTC, published 2026-11-18T11:57:03Z. Daily at 06:15 India time (00:45 UTC); a new release is published only when the data changes."
 }
 ```
 
@@ -90,10 +90,10 @@ Response `200` (trimmed):
   },
   "last_refresh": {
     "data_cutoff": "2026-09-30",
-    "loaded_at_utc": "2026-11-18 11:12:56.957961",
-    "published_at_utc": "2026-11-18T11:41:07Z"
+    "loaded_at_utc": "2026-11-18 11:49:38.101790",
+    "published_at_utc": "2026-11-18T11:57:03Z"
   },
-  "freshness": "Data is complete up to 30 Sep 2026: every monthly feed (payroll, headcount, attendance, closed ledger periods) has data to this date and nothing later is included. Loaded 18 Nov 2026 11:12 UTC, published 2026-11-18T11:41:07Z. Daily at 06:15 India time (00:45 UTC); a new release is published only when the data changes."
+  "freshness": "Data is complete up to 30 Sep 2026: every monthly feed (payroll, headcount, attendance, closed ledger periods) has data to this date and nothing later is included. Loaded 18 Nov 2026 11:49 UTC, published 2026-11-18T11:57:03Z. Daily at 06:15 India time (00:45 UTC); a new release is published only when the data changes."
 }
 ```
 
@@ -168,7 +168,7 @@ Response `200` (trimmed):
       "03_Data/csv/fact_ledger.csv (entry_date, account_code, source_type, debit, signed_amount_debit_positive)",
       "03_Data/csv/dim_date.csv (month_start_date, month_end_date)"
     ],
-    "etl": "pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.<table>, failures -> quarantine.<table>",
+    "etl": "pipeline/etl.py: contract check (type, empty, allowed values, format) -> staging.(same table name), failures -> quarantine.(same table name)",
     "warehouse_tables": [
       "wh.fact_ledger",
       "wh.dim_date"
