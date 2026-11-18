@@ -50,3 +50,8 @@ jobs:
         run: |
           python -m tests.test_privacy
           PULSEIQ_DATA_SOURCE=published python -m tests.test_explorer_roles
+      - name: Task 19 - Metrics API and lineage (the lineage document must match the code)
+        run: |
+          python -m tests.test_api
+          python -m pipeline.lineage
+          git diff --exit-code docs/lineage.md

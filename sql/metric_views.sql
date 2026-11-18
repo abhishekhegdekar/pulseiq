@@ -466,6 +466,7 @@ WITH impl(metric_id, view_name) AS (VALUES
     ('M26', 'm26_anomaly_flag_rate'), ('M27', 'm27_high_risk_share'), ('M28', 'm28_forecast_mape'))
 SELECT d.metric_id, d.metric_name, 'metrics.' || i.view_name AS view_name, d.business_definition, d.formula,
        d.source_table, d.grain, d.unit, d.owner_team AS owner, g.min_group_size,
+       d.good_direction, d.caveat,   -- added in Task 19 for the API
        EXISTS (SELECT 1 FROM information_schema.tables t
                WHERE t.table_schema = 'metrics' AND t.table_name = i.view_name) AS view_exists
 FROM raw.metric_dictionary d

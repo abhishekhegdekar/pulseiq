@@ -1,0 +1,21 @@
+# Task 19 (PQ-19) - The Metrics API as a second service, deployed from the SAME GitHub repository as the dashboard.
+# Streamlit Community Cloud runs only Streamlit apps, so the API (FastAPI) runs on Render's free web service.
+# Render reads this file: Dashboard -> New -> Blueprint -> pick this repository. Every push to main redeploys,
+# including the scheduled data refresh, so the API always serves the same release as the dashboard.
+# Free plan: the service sleeps after 15 minutes without requests; the first request after that waits about a minute.
+services:
+  - type: web
+    name: pulseiq-metrics-api
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.13"
+      - key: PULSEIQ_DATA_SOURCE
+        value: published
