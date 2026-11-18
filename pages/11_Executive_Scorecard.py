@@ -86,7 +86,7 @@ with st.expander("Why these 8 KPIs"):
 
 with st.expander("Trace every number"):
     t = now[["kpi", "metric_id", "source_view", "value", "target", "status", "trend"]]
-    st.dataframe(t, hide_index=True, use_container_width=True)
+    st.dataframe(t, hide_index=True, width="stretch")
 
 with st.expander("Think for yourself: you may only show 5 KPIs. Which 3 do you remove?"):
     st.markdown("""

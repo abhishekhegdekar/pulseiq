@@ -161,3 +161,47 @@ Our backtest shows why this matters. Trained through Sep 2025, the method averag
 3. **Task completion:** it was also green in all 18 months and comes from a sample feed.
 
 They stay on their detail pages. That keeps revenue, margin, DSO, payroll vs budget and attrition: growth, profit, cash, the largest cost and people.
+
+---
+
+# "Think for yourself" answers (Phase 4)
+
+## Task 16 - What would break if next month's data had a new department? (tested)
+I did not guess: `tests/test_new_department.py` copies the data, creates D11 "Partner Success" on 1 Sep 2026, moves
+8 people into it from Customer Support, and runs the whole pipeline and the report. Finance has not added D11 to the
+budget or KPI targets yet, as in a real first month.
+
+**Before the fix, 1 of 5 checks passed, and nothing crashed. That was the problem.**
+1. The data contracts listed D00-D10 by name, so all 17 D11 rows (department, employee history, payroll) were
+   quarantined. Rs 5.71 L of September payroll disappeared and the pipeline still printed PIPELINE FINISHED.
+2. Budget vs actual started from the budget table, so even after fix 1, a paid department with no budget line
+   would vanish from the department table and the company payroll total.
+3. The Budget page would have crashed on the unknown status and the empty variance.
+
+**What I changed:** the contracts check the code format (`D` + 2 digits) and leave "does it exist?" to the warehouse
+orphan check, which already covers every department link, so a typo like D99 is still caught. Budget vs actual
+joins payroll FULL, so unbudgeted spend shows as `No budget` and stays in the company total. The Budget page and
+the pack show "no budget" instead of a number. After the fix: 5 of 5, and every existing view is identical row by row.
+
+**What I did not change:** nothing is hard-coded in the report (departments come from the views, colours come from
+the status), so the pack itself needed no change. A new department under 5 people would be hidden in the department
+tables but counted in the company totals, the same as Executive Office today.
+
+**Lesson:** the dangerous failure is not a crash, it is a total that is quietly too small. A fixed list of allowed
+values is right for things that never change (Y/N, leave types); for business lists that grow (departments, clients)
+the rule should be "exists in the dimension", checked where a failure is loud.
+
+## Task 16 - Which 5 sections in the monthly pack, and why
+Scorecard first (the 2-minute read), then one section each for people, the largest cost (payroll vs budget),
+profit, and cash. That covers the playbook's "payroll, finance, people facts" and matches the 5 KPIs I kept in Task 15.
+Attendance, teams and AI signals stay on the dashboard: they are for managers, not the monthly leadership pack.
+
+## Task 16 - PDF or Excel?
+Both, from the same data in one command. Leaders read a PDF (fixed layout, prints, cannot be edited by accident);
+finance wants the numbers in Excel. Charts are drawn with matplotlib, not Plotly, because Plotly's image export needs
+a browser engine that is slow and fragile on a server; matplotlib draws the same chart anywhere.
+
+## Task 16 - Python version for the release
+My Mac runs Python 3.15, but the pinned `duckdb==1.5.6` has no Linux install file for 3.15, so GitHub Actions and
+hosting would fail. I standardised on Python 3.12 (supported by every pinned library on Windows, macOS and Linux) and
+wrote it in the README. The clean-machine run is what showed this.

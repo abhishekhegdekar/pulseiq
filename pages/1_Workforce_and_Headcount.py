@@ -94,7 +94,7 @@ fig = go.Figure(go.Scatter(x=trend.month, y=trend.headcount, mode="lines+markers
                            line=dict(color=BLUE, width=2), marker=dict(size=8, color=BLUE),
                            hovertemplate="%{x|%b %Y}: %{y:,} people<extra></extra>"))
 fig.update_layout(**LAYOUT)
-st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 peak = trend.loc[trend.headcount.idxmax()]
 st.markdown(f"**Insight:** {scope[0].upper() + scope[1:]} went from **{hc_start:,}** people at the {base_label} to "
             f"**{hc_end:,}** in {fmt_month(end)} ({change:+,}). The highest point in the period was **{int(peak.headcount):,}** "
@@ -114,7 +114,7 @@ with left:
     ])
     fig.update_layout(**{**LAYOUT, "showlegend": True, "barmode": "group", "bargap": 0.3,
                          "legend": dict(orientation="h", y=1.08, x=0)})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     ratio = f"{hires / exits:.1f} hires for every exit" if exits else "no exits at all"
     st.markdown(f"**Insight:** {ratio}; {attr12:.1f}% of people left over the last 12 months."
                 if attr12 is not None else f"**Insight:** {ratio}.")
@@ -132,7 +132,7 @@ with right:
                            text=dept_end.headcount, textposition="outside", cliponaxis=False,
                            hovertemplate="%{y}: %{x} people<extra></extra>"))
     fig.update_layout(**{**LAYOUT, "height": max(220, 34 * len(dept_end))})
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.markdown(f"**Insight:** {top.department_name} has **{int(top.headcount)}** of the "
                 f"**{int(dept_end.headcount.sum())}** people shown in {fmt_month(end)}.")
 
@@ -150,7 +150,7 @@ def share_bar(df, label_col, title_fn, insight_fn):
                            text=[f"{p:.0f}%" for p in df.pct], textposition="outside", cliponaxis=False,
                            hovertemplate="%{x}: %{y} people<extra></extra>"))
     fig.update_layout(**LAYOUT)
-    st.plotly_chart(fig, use_container_width=True, config=PLOTLY_CONFIG)
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.markdown(insight_fn(lead, total))
 
 
