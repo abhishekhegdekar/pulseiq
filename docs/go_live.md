@@ -84,7 +84,7 @@ set to public) and Render (Blueprint from `render.yaml`, free plan, Singapore). 
 | Test | Result |
 |---|---|
 | Link opens on a phone (screenshot) | Yes, 18 Nov 2026: home page, menu and pages work on a phone browser |
-| Someone who never saw PulseIQ finds the company headcount without help | To do before submission |
+| Someone who never saw PulseIQ finds the company headcount without help | Yes, 20 Nov 2026: a friend who had never seen PulseIQ opened the public link on both a phone and a laptop and found the company headcount (441) in about 10 seconds, without help |
 | Link opens in a private window (not signed in) | Yes: no login wall; sidebar says "Public release"; Payroll page shows the answer-key note instead of the table; KPI explorer sign-in as admin.demo works, a wrong password is refused |
 | Live API answers from the public release | Yes: `/health` returns `"source":"published"`, data cut-off 2026-09-30; `/metrics/M09?month=2026-09` = 55,519,621.87, the same as the dashboard |
 | Sidebar shows the data cut-off | Yes: "Data cut-off: 30 Sep 2026 · Last loaded 18 Nov 2026 11:49 UTC · Quality checks 14 run, 0 blocking" |
