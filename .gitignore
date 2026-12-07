@@ -25,3 +25,7 @@ reports/
 
 # Office lock files (created while a document is open)
 ~$*
+
+# Local editor and assistant settings
+.claude/
+.agents/

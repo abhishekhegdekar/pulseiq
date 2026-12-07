@@ -13,6 +13,16 @@ automatic quality checks, defines every company metric once, and serves it on a 
 Data: fictional training data. The live site and API serve aggregates only; groups under the minimum size are hidden.
 Free hosting sleeps when idle: the first visit after a quiet spell takes about a minute to wake up.
 
+## Screenshots
+
+![PulseIQ home: Sep 2026 at a glance, where to start, and the data quality of the latest load](docs/images/home.png)
+
+| Attendance and leave | Payroll cost |
+|---|---|
+| ![Attendance rate by month against the 94% target, holiday months marked, department heatmap](docs/images/attendance-and-leave.png) | ![Employer cost by month split into fixed and variable pay, cost per employee and cost by department](docs/images/payroll-cost.png) |
+| **Profit and loss** | **KPI explorer** |
+| ![Revenue against expenses for 18 months, margin trend and the P&L table](docs/images/profit-and-loss.png) | ![Self-service KPI explorer: pick a metric, level and month, with role-based access](docs/images/kpi-explorer.png) |
+
 ## Phase 1 status (tag `phase-1`)
 | Task | What it does | Proof |
 |---|---|---|
